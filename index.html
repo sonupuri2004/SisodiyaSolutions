@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="hi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sisodiya Solutions</title>
+<meta name="claude:search" content="Multi-service website with three sections: Real Estate (plots, farmhouses, agriculture land, villas, 1 to 3 BHK flats, shops with photo galleries, filters, sorting and a Favourites view), Branding and Marketing, and Promotion. Hindi-English (Hinglish) copy, WhatsApp enquiry buttons, phone, tablet and desktop layouts. Demo with placeholder names and sample listings.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky header with three service tabs (hash routed views), home with three entry cards, real estate view with category chips, filters, favourites and gallery modal, branding and promotion views with services and WhatsApp enquiry forms. */
+:root{
+  --bg:#F4F7F5; --surface:#FFFFFF; --fg:#10211B; --muted:#51645D; --line:#D9E3DE;
+  --accent:#0D5B4B; --on-accent:#FFFFFF; --soft:#E3EFEA;
+  --tag-bg:#FBE7B8; --tag-fg:#5A3A00; --wa:#118448;
+  --foot-bg:#0F2A23; --foot-fg:#DDEBE5;
+  --font-d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-b:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(16,33,27,.06),0 10px 28px rgba(16,33,27,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1512; --surface:#13211D; --fg:#EAF2EE; --muted:#9DB3AB; --line:#243730;
+    --accent:#4FC3A1; --on-accent:#06241B; --soft:#142923;
+    --tag-bg:#4A3610; --tag-fg:#F2CE85; --wa:#1FA35C;
+    --foot-bg:#07100D; --foot-fg:#C9DDD5;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1512; --surface:#13211D; --fg:#EAF2EE; --muted:#9DB3AB; --line:#243730;
+  --accent:#4FC3A1; --on-accent:#06241B; --soft:#142923;
+  --tag-bg:#4A3610; --tag-fg:#F2CE85; --wa:#1FA35C;
+  --foot-bg:#07100D; --foot-fg:#C9DDD5;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--font-b);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ic{flex:none}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;margin-top:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .15s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{filter:brightness(1.08);box-shadow:0 6px 18px rgba(13,91,75,.25)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft);box-shadow:none}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.88rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.top.stuck{border-bottom-color:var(--line);box-shadow:0 6px 20px rgba(16,33,27,.06)}
+.bar{position:relative;display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-d);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
+.brand span b{font-weight:500;color:var(--accent);margin-left:5px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted);transition:background .2s,color .2s}
+nav a:hover{background:var(--soft);color:var(--fg)}
+nav a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:700}
+.favtop{position:relative;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .2s}
+.favtop:hover{border-color:var(--accent)}
+.favtop:active{transform:scale(.94)}
+.favtop svg{color:#E0445A}
+.favtop b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;align-items:center;justify-content:center;cursor:pointer}
+
+/* home */
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding-block:44px 24px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:800;margin-top:12px;max-width:18ch;animation:rise .7s both}
+.hl{color:var(--accent);background:linear-gradient(color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent) 22%,transparent)) 0 90%/0% 34% no-repeat;animation:hl .9s .5s forwards}
+.lead{margin-top:16px;max-width:56ch;color:var(--muted);font-size:1.08rem;animation:rise .7s .1s both}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;animation:rise .7s .2s both}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:28px 8px}
+.tri>*{min-width:0}
+.tcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;animation:rise .6s both}
+.tcard:nth-child(2){animation-delay:.08s}.tcard:nth-child(3){animation-delay:.16s}
+.tcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.tcard .pic{aspect-ratio:400/260;background:var(--soft);overflow:hidden}
+.tcard .pic svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover .pic svg{transform:scale(1.06)}
+.tcard .tb{display:flex;flex-direction:column;gap:8px;padding:20px;flex:1}
+.tcard h3{font-size:1.35rem;font-weight:800}
+.tcard p{color:var(--muted);font-size:.95rem}
+.tcard .go{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
+.tcard .go svg{transition:transform .2s}
+.tcard:hover .go svg{transform:translateX(5px)}
+.about{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.about>*{min-width:0}
+.avatar{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--font-d);font-weight:800;font-size:1.6rem}
+.about h3{font-size:1.2rem}
+.about .role{color:var(--accent);font-weight:700;font-size:.9rem}
+.about p.t{margin-top:6px;color:var(--muted)}
+
+/* view head */
+.vhead{background:linear-gradient(180deg,var(--soft),var(--bg));padding-block:36px 8px}
+.vhead h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-top:10px;animation:rise .6s both}
+.vhead .lead{animation:rise .6s .1s both}
+.sec{padding-block:36px}
+.sec.band{background:var(--soft);padding-block:56px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--soft);border-radius:12px}
+.seg button{border:0;background:transparent;padding:8px 18px;border-radius:9px;font-weight:700;font-size:.92rem;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(16,33,27,.15)}
+.band .seg{background:var(--surface)}
+
+/* listings */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.chip-btn{flex:none;display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip-btn:hover{border-color:var(--accent)}
+.chip-btn:active{transform:scale(.96)}
+.chip-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip-btn small{opacity:.7;font-weight:500}
+.chip-btn.fav svg{color:#E0445A}
+.chip-btn.fav[aria-pressed="true"]{background:#E0445A;border-color:#E0445A;color:#fff}
+.chip-btn.fav[aria-pressed="true"] svg{color:#fff;fill:currentColor}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+select,input[type=text],input[type=tel],input[type=search],textarea{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:500 .95rem var(--font-b)}
+textarea{padding:10px 12px;min-height:84px;resize:vertical}
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin-top:6px}
+.filters>*{min-width:0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 18px}
+.tools .count{color:var(--muted);font-weight:500}
+.tools .count b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;animation:rise .5s both;animation-delay:calc(var(--i) * 55ms)}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.media{position:relative;display:block;width:100%;padding:0;border:0;background:var(--soft);aspect-ratio:400/260;overflow:hidden;cursor:pointer}
+.media svg,.media img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media svg,.card:hover .media img{transform:scale(1.07)}
+.pill{position:absolute;top:12px;left:12px;display:flex;gap:6px;pointer-events:none}
+.pill span{padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;background:var(--tag-bg);color:var(--tag-fg)}
+.pill span.k{background:var(--surface);color:var(--fg)}
+.photos{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(10,20,16,.72);color:#fff;pointer-events:none}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s,color .2s}
+.heart:hover{transform:scale(1.1)}
+.heart[aria-pressed="true"]{color:#E0445A}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.heart.pop{animation:pop .35s}
+.cbody{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}
+.price{font-family:var(--font-d);font-weight:800;font-size:1.45rem;color:var(--accent);letter-spacing:-.01em}
+.cbody h3{font-size:1.08rem;font-weight:700}
+.loc{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}
+.specs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;font-size:.88rem;color:var(--muted)}
+.specs li{display:flex;align-items:center;gap:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.empty h3{color:var(--fg);margin-bottom:8px}
+
+/* modal + gallery */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(6,16,12,.62);backdrop-filter:blur(4px);animation:fade .2s both}
+.sheet{position:relative;display:grid;grid-template-columns:1.1fr 1fr;width:100%;max-width:1020px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .3s both}
+.sheet>*{min-width:0}
+.sheet .info{padding:26px;display:flex;flex-direction:column;gap:14px}
+.sheet .x{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sheet h3{font-size:1.5rem;font-weight:800;padding-right:44px}
+.gal{display:flex;flex-direction:column;background:var(--soft);min-height:0}
+.gal-main{position:relative;flex:1;min-height:0;display:flex}
+.track{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:300px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide svg,.slide img{width:100%;height:100%;display:block;object-fit:cover}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#10211B;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .15s}
+.gbtn:hover{transform:translateY(-50%) scale(1.08)}
+.gbtn.p{left:10px}.gbtn.n{right:10px}
+.gcount{position:absolute;right:12px;bottom:12px;padding:3px 12px;border-radius:99px;background:rgba(10,20,16,.72);color:#fff;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px;scrollbar-width:thin}
+.thumbs button{flex:none;width:68px;height:52px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:var(--soft);cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs svg,.thumbs img{width:100%;height:100%;display:block;object-fit:cover}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.facts div{padding:10px 12px;background:var(--soft);border-radius:12px}
+.facts dt{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:700}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.feat li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.86rem}
+.feat li .ic{color:var(--accent)}
+.callrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.num{font-weight:700;font-variant-numeric:tabular-nums;user-select:all}
+body.lock{overflow:hidden}
+
+/* steps, services, forms */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,box-shadow .25s}
+.steps li:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;margin-bottom:12px}
+.steps h4{font-size:1.05rem;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:.92rem}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .5s both;animation-delay:calc(var(--i) * 60ms)}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+.svc .ib{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--accent);transition:background .2s,color .2s}
+.svc:hover .ib{background:var(--accent);color:var(--on-accent)}
+.svc h3{font-size:1.15rem}
+.svc p{color:var(--muted);font-size:.94rem}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+.svc li{display:flex;gap:8px;align-items:flex-start}
+.svc li .ic{color:var(--accent);margin-top:3px}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface);font-size:.92rem;color:var(--muted);margin-top:20px}
+.notice .ic{color:var(--accent);margin-top:2px}
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.sell>*{min-width:0}
+.sell ul.ticks{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.sell ul.ticks li{display:flex;gap:10px;align-items:flex-start}
+.sell ul.ticks li .ic{color:var(--accent);margin-top:3px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.form{display:grid;gap:12px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .two>*{min-width:0}
+.note{font-size:.84rem;color:var(--muted)}
+
+footer{background:var(--foot-bg);color:var(--foot-fg);padding-block:44px 28px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.fgrid>*{min-width:0}
+footer h4{font-size:1rem;margin-bottom:10px;color:#fff}
+footer p,footer li{font-size:.92rem;opacity:.85}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;opacity:.7}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.4s infinite}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;animation:rise .25s both}
+
+.cloud{animation:drift 14s ease-in-out infinite alternate}
+.cloud.b{animation-duration:20s;animation-direction:alternate-reverse}
+.halo{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+.wave{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+.wave.b{animation-delay:.5s}.wave.c{animation-delay:1s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.94)}60%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes hl{to{background-size:100% 34%}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.25);opacity:.12}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+@media (max-width:980px){
+  .tri{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters .q{grid-column:1/-1}
+  .sell{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .menu{display:inline-flex}
+  .favtop{margin-left:auto}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left,0px)) 14px;box-shadow:0 14px 24px rgba(16,33,27,.1);margin-left:0}
+  nav.open{display:flex;animation:fade .2s both}
+  nav a{padding:12px}
+  .sheet{grid-template-columns:1fr}
+  .track{min-height:0;aspect-ratio:400/280;flex:none}
+  .gal-main{flex:none}
+}
+@media (max-width:620px){
+  .tri{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form .two{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+  .sheet .info{padding:20px}
+  .sec{padding-block:28px}
+  .sec.band{padding-block:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hl{background-size:100% 34%}
+}
+</style>
+
+<header class="top" id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Sisodiya Solutions home"><i data-ic="home" data-s="20"></i><span>Sisodiya<b>Solutions</b></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#estates" data-nav="estates">Real Estate</a>
+      <a href="#branding" data-nav="branding">Branding &amp; Marketing</a>
+      <a href="#promotion" data-nav="promotion">Promotion</a>
+      <a href="#" data-scroll="contact">Contact</a>
+    </nav>
+    <button class="favtop" id="favTop" aria-label="Favourite properties dekhein"><span data-ic="heart" data-s="20"></span><b id="favTopN">0</b></button>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu kholein"><span data-ic="menu" data-s="22"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<div data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="homeEyebrow"></p>
+      <h1>Property, brand aur promotion, <span class="hl">ek hi jagah.</span></h1>
+      <p class="lead">Zameen aur ghar se lekar apne business ki pehchaan aur pahunch tak. Teeno kaam ek bharosemand team ke saath.</p>
+      <div class="row">
+        <a class="btn" href="#estates">Properties dekhein<span data-ic="arrow" data-s="18"></span></a>
+        <a class="btn wa" id="homeWa" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par baat karein</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap tri">
+    <a class="tcard" href="#estates"><div class="pic" data-banner="estates"></div><div class="tb"><h3>Real Estate</h3><p>Plot, farmhouse, kheti ki zameen, villa, 1, 2 aur 3 BHK flat, dukaan. Photos ke saath, filter ke saath.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
+    <a class="tcard" href="#branding"><div class="pic" data-banner="branding"></div><div class="tb"><h3>Branding &amp; Marketing</h3><p>Logo, brand ki pehchaan, social media, video aur ads. Aapka business sahi logon tak.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
+    <a class="tcard" href="#promotion"><div class="pic" data-banner="promotion"></div><div class="tb"><h3>Promotion</h3><p>Kisi bhi vyakti, business, event ya product ka promotion, news aur digital platforms par.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
+  </div>
+  <section class="sec"><div class="wrap">
+    <div class="about">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <div><h3 id="aboutName"></h3><p class="role" id="aboutRole"></p><p class="t">Khabar ki duniya ka anubhav, ab aapki property, brand aur promotion ke kaam me. Seedhi baat, saaf kaagaz aur samay par kaam.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ REAL ESTATE ============ -->
+<div data-view="estates" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">Real Estate</p>
+    <h1>Apni pasand ki property dhundhein</h1>
+    <p class="lead" style="margin-top:12px">Plot, farmhouse, kheti ki zameen, villa, flat aur dukaan. Har property ki saari photos dekh sakte hain.</p>
+  </div></section>
+
+  <section class="sec" id="listings"><div class="wrap">
+    <div class="sec-head">
+      <div class="seg" role="group" aria-label="Kharidna ya kiraye par">
+        <button type="button" data-p="buy" aria-pressed="true">Kharidein</button>
+        <button type="button" data-p="rent" aria-pressed="false">Kiraye par</button>
+      </div>
+      <button type="button" class="chip-btn fav" id="favBtn" aria-pressed="false"><span data-ic="heart" data-s="16"></span>Favourites <small id="favN">0</small></button>
+    </div>
+
+    <div class="chips" id="typeChips" role="group" aria-label="Property category"></div>
+
+    <div class="filters">
+      <label class="fld q">Search<input type="search" data-f="q" id="fQ" placeholder="Area ya property ka naam"></label>
+      <label class="fld">Area<select data-f="area" id="fArea"></select></label>
+      <label class="fld">Budget<select data-f="budget" id="fBudget"></select></label>
+      <label class="fld">Bedrooms<select data-f="beds" id="fBeds">
+        <option value="0">Any</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4+ BHK</option>
+      </select></label>
+      <label class="fld">Sort<select data-f="sort" id="fSort">
+        <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option>
+      </select></label>
+    </div>
+
+    <div class="tools">
+      <p class="count" id="count" aria-live="polite"></p>
+      <button type="button" class="chip-btn" id="resetBtn">Filters hatayein</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Hum kaise kaam karte hain</p><h2 class="h2">Property kharidna aasan, chaar kadam me</h2></div></div>
+    <ol class="steps">
+      <li><h4>Zarurat samjhna</h4><p>Budget, area aur size par baat karke aapke liye sahi options chunte hain.</p></li>
+      <li><h4>Site visit</h4><p>Pasand ki property ko aap khud dekhte hain, hum saath chalte hain.</p></li>
+      <li><h4>Documents ki jaanch</h4><p>Title, JDA ya society ke kaagaz dekh kar sab saaf karte hain.</p></li>
+      <li><h4>Registry aur kabza</h4><p>Registry ke din tak saath rehte hain aur chaabi aapke haath me.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec band"><div class="wrap sell">
+    <div>
+      <p class="eyebrow">Property bechni hai?</p>
+      <h2 class="h2">Apni property humare saath list karein</h2>
+      <p style="margin-top:12px;color:var(--muted);max-width:52ch">Details bhariye. Button dabate hi aapka message WhatsApp par taiyar ho jayega, bas bhej dijiye.</p>
+      <ul class="ticks">
+        <li><span data-ic="check"></span>Sahi rate ki salah site dekhne ke baad</li>
+        <li><span data-ic="check"></span>Saari photos ke saath website par listing</li>
+        <li><span data-ic="check"></span>Sirf serious buyers ko site visit</li>
+      </ul>
+    </div>
+    <form class="panel form" id="sellForm" autocomplete="off">
+      <div class="two">
+        <label class="fld">Aapka naam<input type="text" id="sName" placeholder="Naam"></label>
+        <label class="fld">Phone number<input type="tel" id="sPhone" placeholder="98XXXXXXXX" inputmode="tel"></label>
+      </div>
+      <div class="two">
+        <label class="fld">Property type<select id="sType"></select></label>
+        <label class="fld">Area<input type="text" id="sArea" placeholder="Jaise Mansarovar"></label>
+      </div>
+      <label class="fld">Expected keemat<input type="text" id="sPrice" placeholder="Jaise 60 Lakh"></label>
+      <label class="fld">Kuch aur batana ho<textarea id="sNote" placeholder="Size, facing, kab tak bechna hai"></textarea></label>
+      <a class="btn wa" id="sellSend" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par bhejein</a>
+      <p class="note">Message WhatsApp me khulta hai. Bhejne ke baad hum jaldi call karenge.</p>
+    </form>
+  </div></section>
+</div>
+
+<!-- ============ BRANDING ============ -->
+<div data-view="branding" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">Branding &amp; Marketing</p>
+    <h1>Aapke business ko pehchaan aur pahunch</h1>
+    <p class="lead" style="margin-top:12px">Pehle brand ko saaf aur yaadgaar banate hain, phir use sahi logon tak pahunchate hain.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="svcs" id="brSvcs"></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Kaam ka tareeka</p><h2 class="h2">Brief se result tak</h2></div></div>
+    <ol class="steps">
+      <li><h4>Brief</h4><p>Aapka business, grahak aur lakshya samajhte hain.</p></li>
+      <li><h4>Plan</h4><p>Kya banana hai, kahan chalana hai aur kitne samay me, sab likhit me.</p></li>
+      <li><h4>Banana aur chalana</h4><p>Design, video aur ads taiyar karke aapki approval ke baad chalate hain.</p></li>
+      <li><h4>Report</h4><p>Kitne logon tak pahunche aur kitni enquiry aayi, saaf report me.</p></li>
+    </ol>
+  </div></section>
+  <section class="sec band"><div class="wrap sell">
+    <div>
+      <p class="eyebrow">Baat shuru karein</p>
+      <h2 class="h2">Apne business ke baare me batayein</h2>
+      <p style="margin-top:12px;color:var(--muted);max-width:52ch">Form bharte hi message WhatsApp par taiyar ho jata hai. Hum aapse baat karke sahi plan aur kharcha batayenge.</p>
+      <ul class="ticks">
+        <li><span data-ic="check"></span>Pehli baat aur salah free</li>
+        <li><span data-ic="check"></span>Kaam se pehle likhit plan</li>
+        <li><span data-ic="check"></span>Kharcha pehle se tay</li>
+      </ul>
+    </div>
+    <form class="panel form" id="brForm" autocomplete="off">
+      <div class="two">
+        <label class="fld">Aapka naam<input type="text" id="bName" placeholder="Naam"></label>
+        <label class="fld">Phone number<input type="tel" id="bPhone" placeholder="98XXXXXXXX" inputmode="tel"></label>
+      </div>
+      <label class="fld">Business ka naam aur kaam<input type="text" id="bBiz" placeholder="Jaise Sharma Sweets, mithai"></label>
+      <label class="fld">Kis cheez ki zarurat hai<select id="bNeed"></select></label>
+      <label class="fld">Kuch aur batana ho<textarea id="bNote" placeholder="Lakshya, samay, jo pasand ho"></textarea></label>
+      <a class="btn wa" id="brSend" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par bhejein</a>
+      <p class="note">Message WhatsApp me khulta hai. Bhejne ke baad hum jaldi sampark karenge.</p>
+    </form>
+  </div></section>
+</div>
+
+<!-- ============ PROMOTION ============ -->
+<div data-view="promotion" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">Promotion</p>
+    <h1>Aapki baat, sahi darshakon tak</h1>
+    <p class="lead" style="margin-top:12px">Kisi vyakti, business, dukaan, event ya product ka promotion, news aur digital platforms par.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="svcs" id="prSvcs"></div>
+    <p class="notice"><span data-ic="info" data-s="20"></span><span>Paid promotion ko &quot;Sponsored&quot; ya &quot;Promoted&quot; likh kar dikhaya jata hai, taaki darshak ko saaf pata rahe. Konsa format kab chalega, ye channel ke schedule par nirbhar karta hai.</span></p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Kaam ka tareeka</p><h2 class="h2">Promotion kaise chalta hai</h2></div></div>
+    <ol class="steps">
+      <li><h4>Lakshya</h4><p>Kis ko, kya aur kab batana hai, ye tay karte hain.</p></li>
+      <li><h4>Format chunna</h4><p>Interview, khabar jaisa feature, ad spot ya social media. Budget ke hisab se.</p></li>
+      <li><h4>Taiyari aur approval</h4><p>Content aapko dikhakar approval ke baad hi chalate hain.</p></li>
+      <li><h4>Prasaran aur report</h4><p>Chalne ke baad kahan aur kab chala, uski jaankari dete hain.</p></li>
+    </ol>
+  </div></section>
+  <section class="sec band"><div class="wrap sell">
+    <div>
+      <p class="eyebrow">Promotion karwana hai?</p>
+      <h2 class="h2">Kiska promotion karna hai, batayein</h2>
+      <p style="margin-top:12px;color:var(--muted);max-width:52ch">Form bharte hi message WhatsApp par taiyar ho jata hai. Hum options aur kharcha batayenge.</p>
+      <ul class="ticks">
+        <li><span data-ic="check"></span>Aapki approval ke bina kuch nahi chalta</li>
+        <li><span data-ic="check"></span>Budget ke hisab se alag alag options</li>
+        <li><span data-ic="check"></span>Chalne ke baad report</li>
+      </ul>
+    </div>
+    <form class="panel form" id="prForm" autocomplete="off">
+      <div class="two">
+        <label class="fld">Aapka naam<input type="text" id="pName" placeholder="Naam"></label>
+        <label class="fld">Phone number<input type="tel" id="pPhone" placeholder="98XXXXXXXX" inputmode="tel"></label>
+      </div>
+      <label class="fld">Kiska promotion<input type="text" id="pWho" placeholder="Vyakti, business, event ya product ka naam"></label>
+      <label class="fld">Kaun sa format chahiye<select id="pWhat"></select></label>
+      <label class="fld">Kab tak chahiye<input type="text" id="pWhen" placeholder="Jaise agle hafte, 15 January tak"></label>
+      <label class="fld">Kuch aur batana ho<textarea id="pNote" placeholder="Lakshya, kis shehar me, budget"></textarea></label>
+      <a class="btn wa" id="prSend" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par bhejein</a>
+      <p class="note">Message WhatsApp me khulta hai. Bhejne ke baad hum jaldi sampark karenge.</p>
+    </form>
+  </div></section>
+</div>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4 style="font-size:1.3rem" id="fBrand"></h4>
+        <p style="max-width:40ch;margin-top:6px">Real estate, branding aur promotion, teeno ke liye aapka bharosemand saathi.</p>
+      </div>
+      <div>
+        <h4>Sampark karein</h4>
+        <ul>
+          <li><span class="num" id="fPhone"></span></li>
+          <li><a id="fCall" href="#">Call karein</a></li>
+          <li><a id="fWa" target="_blank" rel="noopener">WhatsApp par baat karein</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Office</h4>
+        <ul>
+          <li>Office No. 12, Vaishali Nagar</li>
+          <li>Jaipur, Rajasthan 302021</li>
+          <li>Roz 10 baje se 7 baje tak</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">Listings me di gayi keemat aur details badal sakti hain.</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp par baat karein"><span data-ic="chat" data-s="26"></span></a>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+
+<script>
+(function(){
+"use strict";
+/* ====== Yahan apni details badlein ====== */
+var CFG={brand:"Sisodiya Solutions",person:"Aapka Naam",role:"Editor-in-Chief, Aapka News Channel",phone:"+91 98765 43210",wa:"919876543210"};
+
+/* ====== Real Estate categories ======
+   type: plot | farmhouse | agri | villa | flat | commercial   (flat ke liye beds 1/2/3 se BHK category banti hai)
+   purpose: buy | rent   (price rupees me; rent me mahine ka kiraya)
+   Photos: imgs:["photos/a.jpg","photos/b.jpg"] likhein, saari dikhengi.
+   Thumbnail: thumb:0 (imgs me kaun si photo card par dikhe, 0 = pehli).
+   imgs na ho to demo chitra dikhte hain. */
+var TYPE={plot:"Plot",farmhouse:"Farmhouse",agri:"Agriculture Land",villa:"Villa",flat:"Flat",commercial:"Commercial"};
+var CATS=[["all","Sabhi"],["plot","Plot"],["farmhouse","Farmhouse"],["agri","Agriculture Land"],["villa","Villa"],["bhk1","1 BHK"],["bhk2","2 BHK"],["bhk3","3 BHK"],["commercial","Commercial"]];
+var LISTINGS=[
+{id:1,title:"3 BHK Flat",type:"flat",purpose:"buy",area:"Vaishali Nagar",price:8500000,beds:3,baths:3,size:1450,unit:"sq ft",facing:"East",status:"Ready to move",tag:"Featured",n:4,thumb:0,feat:["Gated society","Lift","Covered parking","24x7 security","Park facing"],desc:"Khuli aur hawadaar 3 BHK, park ke saamne. Market, school aur hospital paas me hain."},
+{id:2,title:"2 BHK Flat",type:"flat",purpose:"buy",area:"Mansarovar",price:5200000,beds:2,baths:2,size:1050,unit:"sq ft",facing:"North",status:"Ready to move",tag:"New",n:3,thumb:0,feat:["Lift","Parking","Water backup","Modular kitchen"],desc:"Pehli baar ghar lene walon ke liye achha budget. Metro station kuch hi minute door."},
+{id:3,title:"4 BHK Villa",type:"villa",purpose:"buy",area:"Jagatpura",price:18500000,beds:4,baths:4,size:2800,unit:"sq ft",facing:"West",status:"Ready to move",tag:"Featured",n:5,thumb:0,feat:["Private garden","2 car parking","Terrace","Servant room","Gated colony"],desc:"Bade parivar ke liye khula villa, apni chhat aur bagiche ke saath. Shant colony me."},
+{id:4,title:"Residential Plot",type:"plot",purpose:"buy",area:"Ajmer Road",price:3200000,beds:0,baths:0,size:200,unit:"sq yd",facing:"East",status:"JDA approved",tag:"",n:3,thumb:0,feat:["JDA approved","Corner plot","30 ft road","Clear title"],desc:"Seedhi 30 ft road par corner plot. Ghar banane ke liye taiyar jagah, kaagaz saaf."},
+{id:5,title:"Commercial Shop",type:"commercial",purpose:"buy",area:"C-Scheme",price:24000000,beds:0,baths:1,size:600,unit:"sq ft",facing:"North",status:"Ready to move",tag:"New",n:3,thumb:0,feat:["Main road","Ground floor","Parking","High footfall"],desc:"Mukhya sadak par ground floor dukaan. Showroom, clinic ya office ke liye sahi jagah."},
+{id:6,title:"Farmhouse with Land",type:"farmhouse",purpose:"buy",area:"Kalwar Road",price:32000000,beds:3,baths:3,size:3500,unit:"sq ft",facing:"East",status:"Ready to move",tag:"Featured",n:5,thumb:0,feat:["1 bigha land","Swimming pool","Lawn","Borewell","Boundary wall"],desc:"Shehar se thoda bahar, hare bhare mahaul me farmhouse. Weekend ya rehne dono ke liye."},
+{id:7,title:"3 BHK Flat",type:"flat",purpose:"rent",area:"Malviya Nagar",price:28000,beds:3,baths:3,size:1600,unit:"sq ft",facing:"North",status:"Semi furnished",tag:"New",n:4,thumb:0,feat:["Semi furnished","Lift","Parking","Power backup"],desc:"Family ke liye bada flat, bazaar aur school ke bilkul paas."},
+{id:8,title:"1 BHK Flat",type:"flat",purpose:"rent",area:"Mansarovar",price:12000,beds:1,baths:1,size:550,unit:"sq ft",facing:"South",status:"Furnished",tag:"",n:3,thumb:0,feat:["Furnished","Wi-Fi ready","Parking"],desc:"Akele ya couple ke liye chhota aur saaf flat. Seedha rehne aa jaiye."},
+{id:9,title:"Residential Plot",type:"plot",purpose:"buy",area:"Tonk Road",price:4800000,beds:0,baths:0,size:250,unit:"sq yd",facing:"North",status:"JDA approved",tag:"",n:3,thumb:0,feat:["JDA approved","40 ft road","Near main road"],desc:"Badhte area me chauda plot. Nivesh ya ghar dono ke liye achha mauka."},
+{id:10,title:"Office Space",type:"commercial",purpose:"rent",area:"Malviya Nagar",price:65000,beds:0,baths:2,size:1200,unit:"sq ft",facing:"East",status:"Ready to move",tag:"Featured",n:3,thumb:0,feat:["Lift","Parking","Power backup","Reception area"],desc:"Pehli manzil par khula office. Chhoti team ya startup ke liye taiyar."},
+{id:11,title:"3 BHK Villa",type:"villa",purpose:"buy",area:"Mansarovar",price:9500000,beds:3,baths:3,size:1800,unit:"sq ft",facing:"South",status:"Ready to move",tag:"",n:4,thumb:0,feat:["Car parking","Small garden","Terrace","Gated colony"],desc:"Aaram se rehne layak villa, shant gali me. Roz ki zarurat ki cheezein paas me."},
+{id:12,title:"2 BHK Flat",type:"flat",purpose:"buy",area:"Jagatpura",price:4400000,beds:2,baths:2,size:980,unit:"sq ft",facing:"East",status:"Under construction",tag:"New",n:3,thumb:0,feat:["Possession 2027","Club house","Lift","Parking"],desc:"Naye project me kam daam par flat. Kisht me bhugtan ki suvidha."},
+{id:13,title:"Agriculture Land",type:"agri",purpose:"buy",area:"Chomu",price:4500000,beds:0,baths:0,size:2,unit:"bigha",facing:"East",status:"Clear title",tag:"New",n:4,thumb:0,feat:["Borewell","Road access","Electric connection","Fenced"],desc:"Seedhi sadak se judi kheti ki zameen, borewell aur bijli ke saath. Kheti ya farmhouse dono ke liye."},
+{id:14,title:"Agriculture Land",type:"agri",purpose:"buy",area:"Bagru",price:6500000,beds:0,baths:0,size:3,unit:"bigha",facing:"North",status:"Clear title",tag:"",n:3,thumb:0,feat:["Canal water","Level land","Near highway"],desc:"Samtal zameen, paas se hi nahar ka paani. Highway ke nazdeek hone se aage bhi fayda."},
+{id:15,title:"1 BHK Flat",type:"flat",purpose:"buy",area:"Jagatpura",price:2400000,beds:1,baths:1,size:620,unit:"sq ft",facing:"North",status:"Ready to move",tag:"",n:3,thumb:0,feat:["Lift","Parking","24x7 security"],desc:"Chhote budget me apna ghar. Naukri ya padhai ke liye shehar ke paas rehne layak."}
+];
+
+var BRAND_SVCS=[
+ ["palette","Brand identity","Logo, rang aur style, jisse aapka business alag dikhe.",["Logo aur visiting card","Rang aur font ka guide","Social media ki profile"]],
+ ["share","Social media","Roz ki posts, reels aur comments ka dhyan.",["Mahine ka content calendar","Instagram aur Facebook","Followers se baat"]],
+ ["video","Video aur reels","Choti videos jo log dekhte aur share karte hain.",["Shooting aur editing","Voice over","Reels aur YouTube shorts"]],
+ ["target","Paid ads","Facebook, Instagram aur Google par sahi logon ko ad.",["Lead form ads","Local area targeting","Mahine ki report"]],
+ ["globe","Website aur landing page","Aapka apna online ghar, phone par tez chalne wala.",["WhatsApp button","Enquiry form","Google par dikhne layak"]],
+ ["pen","Content aur copy","Likha hua jo samjha jaye aur bechne me madad kare.",["Ad ki line","Pamphlet aur brochure","Hindi aur English"]]
+];
+var PROMO_SVCS=[
+ ["mic","Interview aur feature","Aapki kahani ya kaam par baatcheet, channel ke format me.",["Pehle se tay sawal","Approval ke baad prasaran","Clip social media ke liye"]],
+ ["tv","Ad spot","Chhota vigyapan jo news ke beech chale.",["10 se 30 second","Aapki script ya hamari","Samay ke hisab se"]],
+ ["news","Digital article","News website par aapke baare me likha hua lekh.",["Sponsored likha hoga","Photos ke saath","Link share karne layak"]],
+ ["share","Social media push","Channel ke social pages par aapka content.",["Post aur reel","Tag aur hashtag","Report"]],
+ ["cal","Event coverage","Aapke program ki shooting aur coverage.",["Camera team","Highlights video","Photos"]],
+ ["megaphone","Launch campaign","Naye business ya product ke liye poora promotion plan.",["Kai platforms par ek saath","Tay tareekh par","Poora plan likhit me"]]
+];
+var PROMO_OPTS=["Interview aur feature","Ad spot","Digital article","Social media push","Event coverage","Launch campaign","Pata nahi, salah chahiye"];
+
+/* ====== helpers ====== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ICON={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+ bath:'<path d="M4 12h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2zM6 12V6a2 2 0 0 1 3.4-1.4M7 18l-1 2M17 18l1 2"/>',
+ area:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ chat:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.6-1.6l.8-1-1-2z"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ chevL:'<path d="M15 5l-7 7 7 7"/>',
+ chevR:'<path d="M9 5l7 7-7 7"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+ megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1zM19 9a4 4 0 0 1 0 6"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ news:'<path d="M5 4h12v16H7a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'
+};
+function ic(n,s){s=s||18;return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
+function fillIcons(root){$$("[data-ic]",root).forEach(function(e){e.innerHTML=ic(e.dataset.ic,+e.dataset.s||18);e.removeAttribute("data-ic")})}
+function inr(n){return Math.round(n).toLocaleString("en-IN")}
+function fmt(l){
+  if(l.purpose==="rent")return "\u20B9 "+inr(l.price)+" / month";
+  var n=l.price;
+  if(n>=1e7)return "\u20B9 "+(n/1e7).toFixed(2).replace(/\.?0+$/,"")+" Cr";
+  return "\u20B9 "+Math.round(n/1e5)+" Lakh";
+}
+function waLink(msg){return "https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg)}
+function listMsg(l){return "Namaste "+CFG.brand+", mujhe "+l.title+", "+l.area+" ("+fmt(l)+") ke baare me jaankari chahiye."}
+function toast(t){
+  var d=document.createElement("div");d.className="toast";d.textContent=t;d.setAttribute("role","status");
+  document.body.appendChild(d);setTimeout(function(){d.remove()},1800);
+}
+function copyText(t,ok){
+  function fallback(){toast("Number chuniye aur copy kar lein")}
+  try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Copy ho gaya")},fallback)}catch(e){fallback()}
+}
+function catOf(l){return l.type==="flat"?"bhk"+Math.min(Math.max(l.beds,1),3):l.type}
+function catName(l){return l.type==="flat"?(Math.min(Math.max(l.beds,1),3)+" BHK"):TYPE[l.type]}
+
+/* ====== illustrations (demo photos) ====== */
+var PALS=[["#FFD9A8","#FBE9CF","#3E8A6C"],["#B9DDF2","#EAF5FB","#3F9160"],["#F6C7B8","#FBE6D6","#4E8E68"],["#C5D8F5","#F5EDDC","#5B9A55"]];
+var SUNX=[325,86,214,342];
+function tree(x,y,r){return '<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+(r*.9)+'" fill="#6B4A32"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2F6F4F"/><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.25)+'" r="'+(r*.6)+'" fill="#3B8A62"/>'}
+function road(y){return '<rect x="0" y="'+y+'" width="400" height="'+(260-y)+'" fill="#5B6670"/><line x1="0" y1="'+(y+(260-y)/2)+'" x2="400" y2="'+(y+(260-y)/2)+'" stroke="#fff" stroke-width="2" stroke-dasharray="14 10" opacity=".8"/>'}
+var SCENE={
+ flat:function(l,P){
+  var w="",bx=[[52,104,64,96,"#E9DFD0"],[132,48,104,152,"#F3F5F8"],[252,92,84,108,"#DCE3EA"]];
+  bx.forEach(function(b,bi){
+    w+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" fill="'+b[4]+'"/>';
+    for(var i=0;i<Math.floor((b[2]-12)/20);i++)for(var j=0;j<Math.floor((b[3]-24)/24);j++){
+      var on=(i*3+j*5+bi+l.id)%3===0;
+      w+='<rect x="'+(b[0]+10+i*20)+'" y="'+(b[1]+10+j*24)+'" width="11" height="14" rx="1.5" fill="'+(on?"#FFD27A":"#9DB7CC")+'"/>';
+    }
+  });
+  w+='<rect x="0" y="200" width="400" height="60" fill="'+P[2]+'"/><rect x="176" y="176" width="16" height="24" rx="2" fill="#7A5B3E"/><rect x="0" y="200" width="400" height="5" fill="rgba(0,0,0,.12)"/>';
+  return w+tree(28,186,17)+tree(374,188,16)+road(230);
+ },
+ villa:function(l,P){
+  return '<rect y="196" width="400" height="64" fill="'+P[2]+'"/>'+
+  '<rect x="108" y="112" width="184" height="88" fill="#F7EBD8"/><polygon points="96,114 200,62 304,114" fill="#B4513A"/><rect x="262" y="70" width="16" height="34" fill="#9A432F"/>'+
+  '<rect x="122" y="130" width="40" height="34" fill="#9FC4DA" stroke="#fff" stroke-width="3"/><rect x="238" y="130" width="40" height="34" fill="#9FC4DA" stroke="#fff" stroke-width="3"/>'+
+  '<rect x="186" y="150" width="28" height="50" rx="2" fill="#5A3B2A"/><circle cx="208" cy="176" r="2" fill="#E8C26A"/>'+
+  '<rect x="40" y="186" width="136" height="14" fill="#E6DAC4"/><rect x="224" y="186" width="136" height="14" fill="#E6DAC4"/><rect x="172" y="176" width="6" height="24" fill="#CDBE9F"/><rect x="222" y="176" width="6" height="24" fill="#CDBE9F"/>'+
+  tree(66,150,26)+tree(338,152,24)+road(226);
+ },
+ plot:function(l,P){
+  return '<rect y="165" width="400" height="95" fill="#C9B77F"/><path d="M0 165 Q100 150 200 164 T400 160 V172 H0Z" fill="#B6A56C" opacity=".6"/>'+
+  '<polygon points="70,232 330,232 292,176 108,176" fill="#E4D6A6" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>'+
+  '<circle cx="70" cy="232" r="5" fill="#C0392B"/><circle cx="330" cy="232" r="5" fill="#C0392B"/><circle cx="292" cy="176" r="4" fill="#C0392B"/><circle cx="108" cy="176" r="4" fill="#C0392B"/>'+
+  '<rect x="198" y="196" width="4" height="30" fill="#7A5B3E"/><rect x="160" y="168" width="80" height="32" rx="4" fill="#fff" stroke="'+P[2]+'" stroke-width="2"/>'+
+  '<text x="200" y="181" text-anchor="middle" font-size="9" font-weight="700" fill="#0D5B4B" font-family="sans-serif">FOR SALE</text><text x="200" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#10211B" font-family="sans-serif">'+l.size+' '+l.unit+'</text>'+
+  tree(36,150,20)+tree(366,152,18)+road(242);
+ },
+ agri:function(l,P){
+  var w='<rect y="168" width="400" height="92" fill="#A8BE62"/>';
+  for(var i=0;i<10;i++)w+='<path d="M'+(i*52-90)+' 260 L'+(130+i*15)+' 168" stroke="#6E8C3A" stroke-width="'+(3+i*.35)+'" opacity=".55" fill="none"/>';
+  w+='<rect x="0" y="164" width="400" height="6" fill="#7E9B45"/>';
+  w+='<rect x="318" y="128" width="40" height="34" fill="#E8D9B6"/><polygon points="312,130 338,106 364,130" fill="#A0522D"/><rect x="332" y="144" width="12" height="18" fill="#5A3B2A"/>';
+  w+='<rect x="64" y="150" width="30" height="14" rx="2" fill="#6FA8C9"/><rect x="60" y="146" width="38" height="5" fill="#8B6B4A"/>';
+  return w+tree(30,146,22)+tree(250,150,16)+tree(374,150,14)+road(240);
+ },
+ commercial:function(l,P){
+  var w='<rect x="60" y="80" width="280" height="120" fill="#C9D3DF"/>';
+  for(var i=0;i<7;i++)for(var j=0;j<2;j++)w+='<rect x="'+(72+i*38)+'" y="'+(90+j*26)+'" width="28" height="18" fill="'+((i+j+l.id)%3===0?"#FFD27A":"#8FB7D4")+'"/>';
+  w+='<rect x="72" y="156" width="256" height="44" fill="#5F7C93"/><rect x="186" y="164" width="28" height="36" fill="#CFE6F3" stroke="#fff" stroke-width="2"/>';
+  for(var k=0;k<8;k++)w+='<rect x="'+(66+k*33.5)+'" y="142" width="33.5" height="16" fill="'+(k%2?"#fff":"#D9534F")+'"/>';
+  w+='<rect x="140" y="112" width="120" height="22" rx="4" fill="#0D5B4B"/><text x="200" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="2">SHOP</text>';
+  w+='<rect x="0" y="200" width="400" height="60" fill="#98A2AC"/>';
+  return w+'<line x1="30" y1="226" x2="30" y2="252" stroke="#fff" stroke-width="2"/><line x1="130" y1="226" x2="130" y2="252" stroke="#fff" stroke-width="2"/><line x1="230" y1="226" x2="230" y2="252" stroke="#fff" stroke-width="2"/><line x1="330" y1="226" x2="330" y2="252" stroke="#fff" stroke-width="2"/>'+tree(30,184,15)+tree(372,184,15);
+ },
+ farmhouse:function(l,P){
+  var w='<rect y="186" width="400" height="74" fill="'+P[2]+'"/>';
+  for(var i=0;i<4;i++)w+='<path d="M0 '+(206+i*14)+' H400" stroke="#2F6F4F" stroke-width="3" opacity=".35"/>';
+  w+='<rect x="148" y="134" width="104" height="56" fill="#F2E4CB"/><polygon points="138,136 200,98 262,136" fill="#8E4B32"/><rect x="188" y="158" width="24" height="32" fill="#5A3B2A"/><rect x="160" y="148" width="18" height="16" fill="#9FC4DA"/><rect x="222" y="148" width="18" height="16" fill="#9FC4DA"/>';
+  [30,64,98,306,340,372].forEach(function(x,i){w+=tree(x,166+(i%2)*6,18+(i%3)*3)});
+  for(var f=0;f<20;f++)w+='<rect x="'+(f*21)+'" y="208" width="3" height="14" fill="#8B6B4A"/>';
+  return w+'<rect y="212" width="400" height="2" fill="#8B6B4A"/>';
+ }
+};
+/* ek photo (asli ya demo). v = photo number */
+function photo(l,k,v){
+  if(l.imgs&&l.imgs.length)return '<img src="'+l.imgs[v]+'" alt="'+l.title+', '+l.area+', photo '+(v+1)+'" loading="lazy">';
+  var P=PALS[(l.id+v)%4],sk="sk"+k+l.id+"_"+v,sx=SUNX[v%4];
+  return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+catName(l)+', photo '+(v+1)+'"><defs><linearGradient id="'+sk+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P[0]+'"/><stop offset="1" stop-color="'+P[1]+'"/></linearGradient></defs>'+
+  '<rect width="400" height="260" fill="url(#'+sk+')"/><circle class="halo" cx="'+sx+'" cy="58" r="34" fill="#FFF1BF" opacity=".35"/><circle cx="'+sx+'" cy="58" r="21" fill="#FFF1BF"/>'+
+  '<g class="cloud"><ellipse cx="80" cy="50" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="100" cy="43" rx="19" ry="8" fill="#fff" opacity=".85"/></g>'+
+  '<g class="cloud b"><ellipse cx="220" cy="32" rx="22" ry="7" fill="#fff" opacity=".7"/></g>'+
+  '<path d="M0 172 Q70 130 140 165 T290 160 T400 150 V260 H0Z" fill="'+P[2]+'" opacity=".35"/>'+
+  SCENE[l.type](l,P)+'</svg>';
+}
+function count(l){return (l.imgs&&l.imgs.length)||l.n||1}
+function thumbIdx(l){var t=l.thumb||0;return t<count(l)?t:0}
+
+/* home banners */
+function banner(kind){
+  var s='<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+  if(kind==="estates"){
+    return photo({id:2,type:"villa",title:"Villa",area:"",n:1},"h",0).replace(/<svg /,'<svg aria-hidden="true" ').replace(/role="img" aria-label="[^"]*"/,"");
+  }
+  if(kind==="branding"){
+    return s+'<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCE3B8"/><stop offset="1" stop-color="#F6B9A4"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg1)"/>'+
+     '<g class="spin"><circle cx="200" cy="130" r="86" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/></g>'+
+     '<circle cx="160" cy="120" r="50" fill="#0D5B4B" opacity=".92"/><circle cx="230" cy="120" r="50" fill="#E9A23B" opacity=".9"/><circle cx="195" cy="170" r="50" fill="#D9534F" opacity=".85"/>'+
+     '<rect x="40" y="206" width="30" height="30" rx="8" fill="#0D5B4B"/><rect x="78" y="206" width="30" height="30" rx="8" fill="#E9A23B"/><rect x="116" y="206" width="30" height="30" rx="8" fill="#D9534F"/><rect x="154" y="206" width="30" height="30" rx="8" fill="#fff"/>'+
+     '<path d="M300 60l40 40-14 14-40-40z" fill="#10211B"/><path d="M286 74l-6 24 24-6z" fill="#fff"/></svg>';
+  }
+  return s+'<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2A23"/><stop offset="1" stop-color="#1D5A4B"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg2)"/>'+
+   '<circle class="wave c" cx="200" cy="120" r="108" fill="none" stroke="#7FE0C0" stroke-width="2"/><circle class="wave b" cx="200" cy="120" r="82" fill="none" stroke="#7FE0C0" stroke-width="2"/><circle class="wave" cx="200" cy="120" r="56" fill="none" stroke="#7FE0C0" stroke-width="2"/>'+
+   '<rect x="130" y="82" width="140" height="92" rx="10" fill="#F4F7F5"/><rect x="140" y="92" width="120" height="72" rx="5" fill="#0D5B4B"/><polygon points="188,112 188,144 218,128" fill="#fff"/>'+
+   '<rect x="180" y="174" width="40" height="8" fill="#F4F7F5"/><rect x="160" y="182" width="80" height="6" rx="3" fill="#F4F7F5"/>'+
+   '<rect x="40" y="206" width="320" height="26" rx="6" fill="#D9534F"/><text x="56" y="224" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="1.5">LIVE  |  PROMOTED</text></svg>';
+}
+
+/* ====== router ====== */
+var VIEWS=["home","estates","branding","promotion"];
+function route(first){
+  var h=(location.hash||"").replace("#","");
+  if(VIEWS.indexOf(h)<0)h="home";
+  $$("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h});
+  $$("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  if(!first)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",function(){route(false)});
+
+/* ====== listings state ====== */
+var saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem("ge-saved")||"[]"))}catch(e){}
+function persist(){try{localStorage.setItem("ge-saved",JSON.stringify(Array.from(saved)))}catch(e){}}
+var S={purpose:"buy",cat:"all",area:"all",budget:"0",beds:"0",sort:"featured",q:"",savedOnly:false};
+var BUDGETS={
+ buy:[["Any budget",0,Infinity],["50 Lakh se kam",0,5e6],["50 Lakh se 1 Cr",5e6,1e7],["1 Cr se 2 Cr",1e7,2e7],["2 Cr se upar",2e7,Infinity]],
+ rent:[["Any budget",0,Infinity],["\u20B9 15,000 se kam",0,15000],["\u20B9 15,000 se 30,000",15000,30000],["\u20B9 30,000 se upar",30000,Infinity]]
+};
+var AREAS=Array.from(new Set(LISTINGS.map(function(l){return l.area}))).sort();
+function fillSelects(){
+  $("#fArea").innerHTML='<option value="all">Sabhi areas</option>'+AREAS.map(function(a){return '<option>'+a+'</option>'}).join("");
+  $("#sType").innerHTML=CATS.slice(1).map(function(c){return '<option>'+c[1]+'</option>'}).join("");
+  $("#bNeed").innerHTML=['<option>Pata nahi, salah chahiye</option>'].concat(BRAND_SVCS.map(function(s){return '<option>'+s[1]+'</option>'})).join("");
+  $("#pWhat").innerHTML=PROMO_OPTS.map(function(o){return '<option>'+o+'</option>'}).join("");
+}
+function fillBudget(){
+  $("#fBudget").innerHTML=BUDGETS[S.purpose].map(function(b,i){return '<option value="'+i+'">'+b[0]+'</option>'}).join("");
+}
+function matches(l){
+  var b=BUDGETS[S.purpose][+S.budget]||BUDGETS[S.purpose][0];
+  if(l.purpose!==S.purpose)return false;
+  if(S.cat!=="all"&&catOf(l)!==S.cat)return false;
+  if(S.area!=="all"&&l.area!==S.area)return false;
+  if(l.price<b[1]||l.price>=b[2])return false;
+  if(S.beds!=="0"){if(S.beds==="4"?l.beds<4:l.beds!==+S.beds)return false}
+  if(S.savedOnly&&!saved.has(l.id))return false;
+  if(S.q&&(l.title+" "+l.area+" "+catName(l)).toLowerCase().indexOf(S.q.trim().toLowerCase())<0)return false;
+  return true;
+}
+function filtered(){
+  var r=LISTINGS.filter(matches);
+  r.sort(function(a,b){
+    if(S.sort==="low")return a.price-b.price;
+    if(S.sort==="high")return b.price-a.price;
+    if(S.sort==="new")return b.id-a.id;
+    return (b.tag==="Featured")-(a.tag==="Featured")||a.id-b.id;
+  });
+  return r;
+}
+function card(l,i){
+  var specs="";
+  if(l.beds)specs+='<li>'+ic("bed",16)+l.beds+' Beds</li>';
+  if(l.baths)specs+='<li>'+ic("bath",16)+l.baths+' Baths</li>';
+  specs+='<li>'+ic("area",16)+inr(l.size)+' '+l.unit+'</li>';
+  var pills='<span class="k">'+catName(l)+'</span>'+(l.tag?'<span>'+l.tag+'</span>':'');
+  var n=count(l);
+  return '<article class="card" style="--i:'+Math.min(i,10)+'">'+
+   '<button class="media" data-open="'+l.id+'" aria-label="'+l.title+', '+l.area+' ki saari photos dekhein">'+photo(l,"c",thumbIdx(l))+'<span class="pill">'+pills+'</span>'+(n>1?'<span class="photos">'+ic("camera",14)+n+' photos</span>':'')+'</button>'+
+   '<button class="heart" data-heart="'+l.id+'" aria-pressed="'+saved.has(l.id)+'" aria-label="Favourite me jodein: '+l.title+'">'+ic("heart",20)+'</button>'+
+   '<div class="cbody"><div class="price">'+fmt(l)+'</div><h3>'+l.title+'</h3>'+
+   '<p class="loc">'+ic("pin",16)+l.area+', Jaipur</p><ul class="specs">'+specs+'</ul>'+
+   '<div class="acts"><button class="btn ghost sm" data-open="'+l.id+'">Details</button><a class="btn wa sm" target="_blank" rel="noopener" href="'+waLink(listMsg(l))+'">'+ic("chat",16)+'WhatsApp</a></div></div></article>';
+}
+function render(){
+  var r=filtered(),g=$("#grid");
+  g.innerHTML=r.length?r.map(card).join(""):
+   (S.savedOnly&&!saved.size?'<div class="empty"><h3>Abhi koi favourite nahi hai</h3><p>Kisi bhi property ke upar heart dabayein, wo yahan jud jayegi.</p><p style="margin-top:14px"><button class="btn" data-favoff>Sabhi properties dekhein</button></p></div>':
+   '<div class="empty"><h3>Is filter me koi property nahi mili</h3><p>Filters badal kar dekhein, ya hamein WhatsApp par bata dein. Hum aapki zarurat ke hisab se dhundh denge.</p><p style="margin-top:14px"><button class="btn" data-reset>Filters hatayein</button></p></div>');
+  $("#count").innerHTML="<b>"+r.length+"</b> "+(r.length===1?"property":"properties")+" mili";
+  $("#favN").textContent=saved.size;$("#favTopN").textContent=saved.size;
+  var counts={};CATS.forEach(function(c){counts[c[0]]=0});
+  LISTINGS.forEach(function(l){if(l.purpose===S.purpose){counts.all++;counts[catOf(l)]++}});
+  $$("[data-cat]").forEach(function(b){b.querySelector("small").textContent=counts[b.dataset.cat]});
+}
+function sync(){
+  $$("[data-f]").forEach(function(el){var v=String(S[el.dataset.f]);if(el.value!==v)el.value=v});
+  $$("[data-p]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===S.purpose))});
+  $$("[data-cat]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.cat===S.cat))});
+  $("#favBtn").setAttribute("aria-pressed",String(S.savedOnly));
+}
+function resetFilters(){S.cat="all";S.area="all";S.budget="0";S.beds="0";S.sort="featured";S.q="";S.savedOnly=false;sync();render()}
+$("#typeChips").innerHTML=CATS.map(function(c){
+  return '<button type="button" class="chip-btn" data-cat="'+c[0]+'" aria-pressed="false">'+c[1]+' <small>0</small></button>';
+}).join("");
+
+document.addEventListener("input",function(e){
+  var el=e.target.closest&&e.target.closest("[data-f]");if(!el)return;
+  S[el.dataset.f]=el.value;sync();render();
+});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.scroll){e.preventDefault();var el=document.getElementById(t.dataset.scroll);if(el)el.scrollIntoView({behavior:motionOK?"smooth":"auto"});$("#nav").classList.remove("open");return}
+  if(t.dataset.p){S.purpose=t.dataset.p;S.budget="0";fillBudget();sync();render();return}
+  if(t.dataset.cat){S.cat=t.dataset.cat;sync();render();return}
+  if(t.dataset.open){openModal(+t.dataset.open);return}
+  if(t.dataset.heart){
+    var id=+t.dataset.heart;
+    if(saved.has(id)){saved.delete(id)}else{saved.add(id);t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");toast("Favourites me jod diya")}
+    persist();
+    if(S.savedOnly){render()}else{t.setAttribute("aria-pressed",String(saved.has(id)));$("#favN").textContent=saved.size;$("#favTopN").textContent=saved.size}
+    return;
+  }
+  if(t.hasAttribute("data-reset")||t.id==="resetBtn"){resetFilters();return}
+  if(t.hasAttribute("data-favoff")){S.savedOnly=false;sync();render();return}
+  if(t.id==="favBtn"){S.savedOnly=!S.savedOnly;sync();render();return}
+  if(t.id==="favTop"){
+    S.savedOnly=true;sync();render();
+    if(location.hash==="#estates"){var l=$("#listings");if(l)l.scrollIntoView({behavior:motionOK?"smooth":"auto"})}
+    else{location.hash="estates"}
+    return;
+  }
+});
+
+/* ====== modal + gallery ====== */
+var lastFocus=null,gIdx=0,gN=0;
+function gSlides(){return $$(".slide",$("#modal"))}
+function gGo(i){
+  if(gN<2)return;
+  i=Math.max(0,Math.min(gN-1,i));
+  var s=gSlides()[i];if(s)s.scrollIntoView({behavior:motionOK?"smooth":"auto",inline:"start",block:"nearest"});
+  gMark(i);
+}
+function gMark(i){
+  gIdx=i;
+  var c=$("#gcount");if(c)c.textContent=(i+1)+" / "+gN;
+  $$("[data-gthumb]",$("#modal")).forEach(function(b){b.setAttribute("aria-current",String(+b.dataset.gthumb===i))});
+  var cur=$('[data-gthumb="'+i+'"]',$("#modal"));
+  if(cur&&cur.scrollIntoView)cur.scrollIntoView({behavior:"auto",inline:"nearest",block:"nearest"});
+}
+function openModal(id){
+  var l=LISTINGS.filter(function(x){return x.id===id})[0];if(!l)return;
+  lastFocus=document.activeElement;
+  var m=$("#modal");
+  gN=count(l);gIdx=0;
+  var slides="",thumbs="";
+  for(var i=0;i<gN;i++){
+    slides+='<div class="slide">'+photo(l,"m",i)+'</div>';
+    thumbs+='<button data-gthumb="'+i+'" aria-label="Photo '+(i+1)+' dekhein" aria-current="'+(i===0)+'">'+photo(l,"t",i).replace(/loading="lazy"/,"")+'</button>';
+  }
+  var facts=[["Category",catName(l)],["Area",l.area+", Jaipur"],["Size",inr(l.size)+" "+l.unit],["Facing",l.facing],["Status",l.status],["Listing",l.purpose==="rent"?"Kiraye par":"Bikri ke liye"]];
+  m.innerHTML='<div class="sheet"><button class="x" data-close aria-label="Band karein">'+ic("close",20)+'</button>'+
+   '<div class="gal"><div class="gal-main"><div class="track" id="gtrack" tabindex="0" aria-label="Property ki photos">'+slides+'</div>'+
+   (gN>1?'<button class="gbtn p" data-gprev aria-label="Pichhli photo">'+ic("chevL",20)+'</button><button class="gbtn n" data-gnext aria-label="Agli photo">'+ic("chevR",20)+'</button><span class="gcount" id="gcount">1 / '+gN+'</span>':'')+'</div>'+
+   (gN>1?'<div class="thumbs">'+thumbs+'</div>':'')+'</div>'+
+   '<div class="info">'+
+   '<div><div class="price" style="font-size:1.8rem">'+fmt(l)+'</div><h3 id="mTitle">'+l.title+'</h3></div>'+
+   '<p>'+l.desc+'</p>'+
+   '<dl class="facts">'+facts.map(function(f){return '<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join("")+'</dl>'+
+   '<ul class="feat">'+l.feat.map(function(f){return '<li>'+ic("check",14)+f+'</li>'}).join("")+'</ul>'+
+   '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(listMsg(l))+'">'+ic("chat",18)+'WhatsApp par poochhein</a>'+
+   '<div class="callrow"><a class="btn ghost sm" href="tel:'+CFG.phone.replace(/\s/g,"")+'">'+ic("phone",16)+'Call karein</a><span class="num">'+CFG.phone+'</span><button class="btn ghost sm" data-copy>'+ic("copy",16)+'Copy</button></div>'+
+   '</div></div>';
+  m.hidden=false;document.body.classList.add("lock");
+  var tr=$("#gtrack");
+  var tick=false;
+  tr.addEventListener("scroll",function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){tick=false;var i=Math.round(tr.scrollLeft/Math.max(tr.clientWidth,1));if(i!==gIdx)gMark(i)});
+  },{passive:true});
+  $("[data-close]",m).focus();
+}
+function closeModal(){
+  var m=$("#modal");if(m.hidden)return;
+  m.hidden=true;m.innerHTML="";document.body.classList.remove("lock");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("#modal").addEventListener("click",function(e){
+  if(e.target===this||e.target.closest("[data-close]")){closeModal();return}
+  if(e.target.closest("[data-copy]")){copyText(CFG.phone,"Number copy ho gaya");return}
+  if(e.target.closest("[data-gprev]")){gGo(gIdx-1);return}
+  if(e.target.closest("[data-gnext]")){gGo(gIdx+1);return}
+  var th=e.target.closest("[data-gthumb]");if(th){gGo(+th.dataset.gthumb)}
+});
+document.addEventListener("keydown",function(e){
+  var m=$("#modal");if(m.hidden)return;
+  if(e.key==="Escape"){closeModal();return}
+  if(e.key==="ArrowLeft"){gGo(gIdx-1);return}
+  if(e.key==="ArrowRight"){gGo(gIdx+1);return}
+  if(e.key==="Tab"){
+    var f=$$("button,a[href],input,select",m);if(!f.length)return;
+    var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* ====== header ====== */
+var topbar=$("#topbar");
+function onScroll(){topbar.classList.toggle("stuck",window.scrollY>8)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#menuBtn").addEventListener("click",function(){
+  var o=$("#nav").classList.toggle("open");this.setAttribute("aria-expanded",String(o));
+});
+
+/* ====== services ====== */
+function svcHtml(list,pre){
+  return list.map(function(s,i){
+    return '<article class="svc" style="--i:'+i+'"><span class="ib">'+ic(s[0],24)+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p><ul>'+s[3].map(function(x){return '<li>'+ic("check",14)+x+'</li>'}).join("")+'</ul></article>';
+  }).join("");
+}
+$("#brSvcs").innerHTML=svcHtml(BRAND_SVCS);
+$("#prSvcs").innerHTML=svcHtml(PROMO_SVCS);
+
+/* ====== forms -> WhatsApp ====== */
+function bindForm(formId,btnId,intro,fields){
+  var f=$("#"+formId),b=$("#"+btnId);
+  function build(){
+    var lines=[intro];
+    fields.forEach(function(x){var v=$("#"+x[1]).value.trim();lines.push(x[0]+": "+(v||"-"))});
+    b.href=waLink(lines.join("\n"));
+  }
+  f.addEventListener("input",build);f.addEventListener("change",build);
+  f.addEventListener("submit",function(e){e.preventDefault()});
+  build();
+}
+bindForm("sellForm","sellSend","Namaste "+CFG.brand+", main apni property bechna chahta hu.",[["Naam","sName"],["Phone","sPhone"],["Type","sType"],["Area","sArea"],["Expected keemat","sPrice"],["Details","sNote"]]);
+bindForm("brForm","brSend","Namaste "+CFG.brand+", mujhe branding aur marketing ke baare me baat karni hai.",[["Naam","bName"],["Phone","bPhone"],["Business","bBiz"],["Zarurat","bNeed"],["Details","bNote"]]);
+bindForm("prForm","prSend","Namaste "+CFG.brand+", mujhe promotion karwana hai.",[["Naam","pName"],["Phone","pPhone"],["Kiska promotion","pWho"],["Format","pWhat"],["Kab tak","pWhen"],["Details","pNote"]]);
+
+/* ====== contact + about ====== */
+var tel="tel:"+CFG.phone.replace(/\s/g,""),gen=waLink("Namaste "+CFG.brand+", mujhe jaankari chahiye.");
+$("#fab").href=gen;$("#fWa").href=gen;$("#homeWa").href=gen;$("#fCall").href=tel;$("#fPhone").textContent=CFG.phone;
+$("#fBrand").textContent=CFG.brand;$("#homeEyebrow").textContent=CFG.role;
+$("#aboutName").textContent=CFG.person;$("#aboutRole").textContent=CFG.role;
+$("#avatar").textContent=CFG.person.trim().charAt(0).toUpperCase();
+$$("[data-banner]").forEach(function(el){el.innerHTML=banner(el.dataset.banner)});
+
+/* ====== init ====== */
+fillSelects();fillBudget();fillIcons();sync();render();route(true);
+})();
+</script>
+
+</html>
