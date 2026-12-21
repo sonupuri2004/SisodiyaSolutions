@@ -147,6 +147,7 @@ textarea{padding:10px 12px;min-height:84px;resize:vertical}
 .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;animation:rise .5s both;animation-delay:calc(var(--i) * 55ms)}
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .media{position:relative;display:block;width:100%;padding:0;border:0;background:var(--soft);aspect-ratio:400/260;overflow:hidden;cursor:pointer}
+.media img{object-position:50% 40%}
 .media svg,.media img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .card:hover .media svg,.card:hover .media img{transform:scale(1.07)}
 .pill{position:absolute;top:12px;left:12px;display:flex;gap:6px;pointer-events:none}
@@ -181,6 +182,7 @@ textarea{padding:10px 12px;min-height:84px;resize:vertical}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .slide svg,.slide img{width:100%;height:100%;display:block;object-fit:cover}
+.slide img{object-fit:contain;background:#10211B}
 .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#10211B;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .15s}
 .gbtn:hover{transform:translateY(-50%) scale(1.08)}
 .gbtn.p{left:10px}.gbtn.n{right:10px}
@@ -567,7 +569,8 @@ var LISTINGS=[
 {id:12,title:"2 BHK Flat",type:"flat",purpose:"buy",area:"Jagatpura",price:4400000,beds:2,baths:2,size:980,unit:"sq ft",facing:"East",status:"Under construction",tag:"New",n:3,thumb:0,feat:["Possession 2027","Club house","Lift","Parking"],desc:"Naye project me kam daam par flat. Kisht me bhugtan ki suvidha."},
 {id:13,title:"Agriculture Land",type:"agri",purpose:"buy",area:"Chomu",price:4500000,beds:0,baths:0,size:2,unit:"bigha",facing:"East",status:"Clear title",tag:"New",n:4,thumb:0,feat:["Borewell","Road access","Electric connection","Fenced"],desc:"Seedhi sadak se judi kheti ki zameen, borewell aur bijli ke saath. Kheti ya farmhouse dono ke liye."},
 {id:14,title:"Agriculture Land",type:"agri",purpose:"buy",area:"Bagru",price:6500000,beds:0,baths:0,size:3,unit:"bigha",facing:"North",status:"Clear title",tag:"",n:3,thumb:0,feat:["Canal water","Level land","Near highway"],desc:"Samtal zameen, paas se hi nahar ka paani. Highway ke nazdeek hone se aage bhi fayda."},
-{id:15,title:"1 BHK Flat",type:"flat",purpose:"buy",area:"Jagatpura",price:2400000,beds:1,baths:1,size:620,unit:"sq ft",facing:"North",status:"Ready to move",tag:"",n:3,thumb:0,feat:["Lift","Parking","24x7 security"],desc:"Chhote budget me apna ghar. Naukri ya padhai ke liye shehar ke paas rehne layak."}
+{id:15,title:"1 BHK Flat",type:"flat",purpose:"buy",area:"Jagatpura",price:2400000,beds:1,baths:1,size:620,unit:"sq ft",facing:"North",status:"Ready to move",tag:"",n:3,thumb:0,feat:["Lift","Parking","24x7 security"],desc:"Chhote budget me apna ghar. Naukri ya padhai ke liye shehar ke paas rehne layak."},
+{id:16,title:"4 BHK House, 2 Floor",type:"villa",purpose:"buy",area:"Jaipur",price:8500000,beds:4,baths:0,size:0,unit:"",facing:"",status:"",tag:"New",imgs:["photos/house-4bhk-1.jpg","photos/house-4bhk-2.jpg"],thumb:0,feat:["2 floor","Terrace","Balcony","Boundary wall aur gate"],desc:"Do manzil ka 4 BHK ghar, upar khuli chhat aur balcony ke saath. Site visit ke liye hamein WhatsApp ya call karein."}
 ];
 
 var BRAND_SVCS=[
@@ -759,7 +762,7 @@ var BUDGETS={
  buy:[["Any budget",0,Infinity],["50 Lakh se kam",0,5e6],["50 Lakh se 1 Cr",5e6,1e7],["1 Cr se 2 Cr",1e7,2e7],["2 Cr se upar",2e7,Infinity]],
  rent:[["Any budget",0,Infinity],["\u20B9 15,000 se kam",0,15000],["\u20B9 15,000 se 30,000",15000,30000],["\u20B9 30,000 se upar",30000,Infinity]]
 };
-var AREAS=Array.from(new Set(LISTINGS.map(function(l){return l.area}))).sort();
+var AREAS=Array.from(new Set(LISTINGS.map(function(l){return l.area}))).filter(function(a){return a!=="Jaipur"}).sort();
 function fillSelects(){
   $("#fArea").innerHTML='<option value="all">Sabhi areas</option>'+AREAS.map(function(a){return '<option>'+a+'</option>'}).join("");
   $("#sType").innerHTML=CATS.slice(1).map(function(c){return '<option>'+c[1]+'</option>'}).join("");
@@ -794,14 +797,14 @@ function card(l,i){
   var specs="";
   if(l.beds)specs+='<li>'+ic("bed",16)+l.beds+' Beds</li>';
   if(l.baths)specs+='<li>'+ic("bath",16)+l.baths+' Baths</li>';
-  specs+='<li>'+ic("area",16)+inr(l.size)+' '+l.unit+'</li>';
+  if(l.size)specs+='<li>'+ic("area",16)+inr(l.size)+' '+l.unit+'</li>';
   var pills='<span class="k">'+catName(l)+'</span>'+(l.tag?'<span>'+l.tag+'</span>':'');
   var n=count(l);
   return '<article class="card" style="--i:'+Math.min(i,10)+'">'+
    '<button class="media" data-open="'+l.id+'" aria-label="'+l.title+', '+l.area+' ki saari photos dekhein">'+photo(l,"c",thumbIdx(l))+'<span class="pill">'+pills+'</span>'+(n>1?'<span class="photos">'+ic("camera",14)+n+' photos</span>':'')+'</button>'+
    '<button class="heart" data-heart="'+l.id+'" aria-pressed="'+saved.has(l.id)+'" aria-label="Favourite me jodein: '+l.title+'">'+ic("heart",20)+'</button>'+
    '<div class="cbody"><div class="price">'+fmt(l)+'</div><h3>'+l.title+'</h3>'+
-   '<p class="loc">'+ic("pin",16)+l.area+', Jaipur</p><ul class="specs">'+specs+'</ul>'+
+   '<p class="loc">'+ic("pin",16)+(l.area==="Jaipur"?"Jaipur":l.area+", Jaipur")+'</p><ul class="specs">'+specs+'</ul>'+
    '<div class="acts"><button class="btn ghost sm" data-open="'+l.id+'">Details</button><a class="btn wa sm" target="_blank" rel="noopener" href="'+waLink(listMsg(l))+'">'+ic("chat",16)+'WhatsApp</a></div></div></article>';
 }
 function render(){
@@ -880,7 +883,7 @@ function openModal(id){
     slides+='<div class="slide">'+photo(l,"m",i)+'</div>';
     thumbs+='<button data-gthumb="'+i+'" aria-label="Photo '+(i+1)+' dekhein" aria-current="'+(i===0)+'">'+photo(l,"t",i).replace(/loading="lazy"/,"")+'</button>';
   }
-  var facts=[["Category",catName(l)],["Area",l.area+", Jaipur"],["Size",inr(l.size)+" "+l.unit],["Facing",l.facing],["Status",l.status],["Listing",l.purpose==="rent"?"Kiraye par":"Bikri ke liye"]];
+  var facts=[["Category",catName(l)],["Area",l.area==="Jaipur"?"Jaipur":l.area+", Jaipur"],["Size",l.size?inr(l.size)+" "+l.unit:""],["Facing",l.facing],["Status",l.status],["Listing",l.purpose==="rent"?"Kiraye par":"Bikri ke liye"]].filter(function(f){return f[1]});
   m.innerHTML='<div class="sheet"><button class="x" data-close aria-label="Band karein">'+ic("close",20)+'</button>'+
    '<div class="gal"><div class="gal-main"><div class="track" id="gtrack" tabindex="0" aria-label="Property ki photos">'+slides+'</div>'+
    (gN>1?'<button class="gbtn p" data-gprev aria-label="Pichhli photo">'+ic("chevL",20)+'</button><button class="gbtn n" data-gnext aria-label="Agli photo">'+ic("chevR",20)+'</button><span class="gcount" id="gcount">1 / '+gN+'</span>':'')+'</div>'+
