@@ -2,13 +2,13 @@
 <html lang="hi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sisodiya Solutions | Real Estate, Branding & Marketing, Promotion in Jaipur</title>
-<meta name="description" content="Sisodiya Solutions, Jaipur: plot, farmhouse, kheti ki zameen, villa, flat aur dukaan ki property, saath me branding, marketing aur promotion ki services. Photos ke saath listings.">
+<title>Sisodiya Solutions | We Deserve Your Desire. Real Estate, Branding, Cosmetics, Legal in Jaipur</title>
+<meta name="description" content="Sisodiya Solutions, Jaipur. We Deserve Your Desire. Property (plot, villa, flat, farmhouse), branding aur marketing, promotion, branded cosmetics aur legal consultancy and settlements, ek hi jagah.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sisodiya Solutions">
-<meta property="og:title" content="Sisodiya Solutions | Real Estate, Branding & Marketing, Promotion">
-<meta property="og:description" content="Property, brand aur promotion, ek hi jagah. Jaipur me plot, villa, flat, farmhouse aur dukaan.">
+<meta property="og:title" content="Sisodiya Solutions | We Deserve Your Desire">
+<meta property="og:description" content="Real Estate, Branding &amp; Marketing, Promotion, Branded Cosmetics aur Legal &amp; Settlements, ek hi jagah.">
 <meta name="theme-color" content="#0D5B4B">
 <meta name="claude:search" content="Multi-service website with three sections: Real Estate (plots, farmhouses, agriculture land, villas, 1 to 3 BHK flats, shops with photo galleries, filters, sorting and a Favourites view), Branding and Marketing, and Promotion. Hindi-English (Hinglish) copy, WhatsApp enquiry buttons, phone, tablet and desktop layouts. Demo with placeholder names and sample listings.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -114,7 +114,7 @@ nav a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weigh
 .about p.t{margin-top:6px;color:var(--muted)}
 
 /* home categories + recent rail */
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;animation:rise .7s .15s both}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px;animation:rise .7s .15s both}
 .cats>*{min-width:0}
 .cat{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
 .cat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
@@ -133,6 +133,29 @@ nav a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weigh
 .rc .price{font-size:1.25rem}
 .rc .t{font-family:var(--font-d);font-weight:700;font-size:1.02rem}
 .rc .l{color:var(--muted);font-size:.88rem}
+
+/* tagline */
+.brand .bn{display:flex;flex-direction:column;line-height:1.05}
+.brand .bn small{font-size:.6rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-top:4px;white-space:nowrap}
+.brand .nm{white-space:nowrap}
+.ftag{font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;opacity:.85;margin-top:4px}
+/* cosmetics */
+.chip-btn .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.bblock{margin-top:26px}
+.bhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.bhead h3{font-size:1.4rem}
+.bhead p{color:var(--muted);font-size:.92rem}
+.bhead .cnt{color:var(--muted);font-size:.86rem;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pcard .pm{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.pcard .pm svg{display:block;width:100%;height:100%}
+.pcard .pb{display:flex;flex-direction:column;gap:4px;padding:14px;flex:1}
+.pcard .ty{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pcard .pn{font-family:var(--font-d);font-weight:700;font-size:1.02rem}
+.pcard .bn2{color:var(--muted);font-size:.88rem}
+.pcard .btn{margin-top:10px}
 
 /* view head */
 .vhead{background:linear-gradient(180deg,var(--soft),var(--bg));padding-block:36px 8px}
@@ -297,6 +320,7 @@ footer a:hover{text-decoration:underline}
   .fgrid>:first-child{grid-column:1/-1}
 }
 @media (max-width:860px){
+  .cats{grid-template-columns:repeat(3,1fr)}
   .favtop{margin-left:auto}
   .bar{flex-wrap:wrap;padding-top:6px}
   nav{order:3;flex:0 0 100%;margin-left:0;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px}
@@ -307,7 +331,13 @@ footer a:hover{text-decoration:underline}
   .gal-main{flex:none;height:clamp(260px,50dvh,440px);min-height:0}
 }
 @media (max-width:620px){
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .cat:last-child:nth-child(odd){grid-column:1/-1}
   .cat small{display:none}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .pcard .pb{padding:10px}
+  .pcard .pn{font-size:.94rem}
+  .pcard .btn{padding:0 8px;font-size:.8rem;gap:5px}
   .cat{padding:12px}
   .cat b{font-size:.92rem}
   .tri{grid-template-columns:1fr}
@@ -327,12 +357,14 @@ footer a:hover{text-decoration:underline}
 
 <header class="top" id="topbar">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="Sisodiya Solutions home"><i data-ic="home" data-s="20"></i><span>Sisodiya<b>Solutions</b></span></a>
+    <a class="brand" href="#home" aria-label="Sisodiya Solutions home"><i data-ic="home" data-s="20"></i><span class="bn"><span class="nm">Sisodiya<b>Solutions</b></span><small>We Deserve Your Desire</small></span></a>
     <nav id="nav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
       <a href="#estates" data-nav="estates">Real Estate</a>
       <a href="#branding" data-nav="branding">Branding &amp; Marketing</a>
       <a href="#promotion" data-nav="promotion">Promotion</a>
+      <a href="#cosmetics" data-nav="cosmetics">Branded Cosmetics</a>
+      <a href="#legal" data-nav="legal">Legal &amp; Settlements</a>
       <a href="#" data-scroll="contact">Contact</a>
     </nav>
     <button class="favtop" id="favTop" aria-label="Favourite properties dekhein"><span data-ic="heart" data-s="20"></span><b id="favTopN">0</b></button>
@@ -348,11 +380,13 @@ footer a:hover{text-decoration:underline}
     <div class="wrap">
       <p class="eyebrow" id="homeEyebrow"></p>
       <h1>Property, brand aur promotion, <span class="hl">ek hi jagah.</span></h1>
-      <p class="lead">Zameen aur ghar se lekar apne business ki pehchaan aur pahunch tak. Teeno kaam ek bharosemand team ke saath.</p>
+      <p class="lead">Zameen aur ghar se lekar business ki pehchaan, branded cosmetics aur kanooni salah tak. Sab kuch ek bharosemand team ke saath.</p>
       <div class="cats">
         <a class="cat" href="#estates"><span class="ib" data-ic="home" data-s="24"></span><b>Real Estate</b><small>Plot, ghar, flat, dukaan</small></a>
         <a class="cat" href="#branding"><span class="ib" data-ic="palette" data-s="24"></span><b>Branding &amp; Marketing</b><small>Logo, social media, ads</small></a>
         <a class="cat" href="#promotion"><span class="ib" data-ic="megaphone" data-s="24"></span><b>Promotion</b><small>Vyakti, business, event</small></a>
+        <a class="cat" href="#cosmetics"><span class="ib" data-ic="sparkle" data-s="24"></span><b>Branded Cosmetics</b><small>Brand ke hisab se category</small></a>
+        <a class="cat" href="#legal"><span class="ib" data-ic="scale" data-s="24"></span><b>Legal &amp; Settlements</b><small>Salah, agreement, samjhauta</small></a>
       </div>
       <div class="row">
         <a class="btn" href="#estates">Properties dekhein<span data-ic="arrow" data-s="18"></span></a>
@@ -368,6 +402,8 @@ footer a:hover{text-decoration:underline}
     <a class="tcard" href="#estates"><div class="pic" data-banner="estates"></div><div class="tb"><h3>Real Estate</h3><p>Plot, farmhouse, kheti ki zameen, villa, 1, 2 aur 3 BHK flat, dukaan. Photos ke saath, filter ke saath.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
     <a class="tcard" href="#branding"><div class="pic" data-banner="branding"></div><div class="tb"><h3>Branding &amp; Marketing</h3><p>Logo, brand ki pehchaan, social media, video aur ads. Aapka business sahi logon tak.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
     <a class="tcard" href="#promotion"><div class="pic" data-banner="promotion"></div><div class="tb"><h3>Promotion</h3><p>Kisi bhi vyakti, business, event ya product ka promotion, news aur digital platforms par.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
+    <a class="tcard" href="#cosmetics"><div class="pic" data-banner="cosmetics"></div><div class="tb"><h3>Branded Cosmetics</h3><p>Alag alag brands ke cosmetics, brand ke hisab se alag category me. Price ke liye seedha WhatsApp.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
+    <a class="tcard" href="#legal"><div class="pic" data-banner="legal"></div><div class="tb"><h3>Legal &amp; Settlements</h3><p>Property ke kaagaz, agreement, notice aur aapsi samjhauta, professionals ke saath.</p><span class="go">Dekhein<span data-ic="arrow" data-s="18"></span></span></div></a>
   </div>
   <section class="sec"><div class="wrap">
     <div class="about">
@@ -544,6 +580,73 @@ footer a:hover{text-decoration:underline}
   </div></section>
 </div>
 
+<!-- ============ COSMETICS ============ -->
+<div data-view="cosmetics" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">Branded Cosmetics</p>
+    <h1>Apna pasandida brand chunein</h1>
+    <p class="lead" style="margin-top:12px">Har brand ki alag category hai. Brand chunein aur uske saare products dekhein.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="chips" id="cosChips" role="group" aria-label="Brand chunein"></div>
+    <div id="cosList"></div>
+    <p class="notice"><span data-ic="info" data-s="20"></span><span>Keemat aur availability stock ke hisab se badalti rehti hai. Kisi bhi product ka price jaanne ke liye &quot;Price poochhein&quot; dabayein, WhatsApp par jawab milega.</span></p>
+  </div></section>
+  <section class="sec band"><div class="wrap sell">
+    <div>
+      <p class="eyebrow">Koi aur brand chahiye?</p>
+      <h2 class="h2">Jo brand chahiye, hamein batayein</h2>
+      <p style="margin-top:12px;color:var(--muted);max-width:52ch">Aapko jo brand ya product chahiye, uska naam bhejein. Hum availability aur price batayenge.</p>
+    </div>
+    <div><a class="btn wa" id="cosWa" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par poochhein</a></div>
+  </div></section>
+</div>
+
+<!-- ============ LEGAL ============ -->
+<div data-view="legal" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">Legal Consultancy &amp; Settlements</p>
+    <h1>Kanooni salah aur samjhauta, professionals ke saath</h1>
+    <p class="lead" style="margin-top:12px">Kaagaz ki jaanch se lekar aapsi samjhaute tak. Aapke maamle ko samajhkar sahi professional se jodte hain.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="svcs" id="lgSvcs"></div>
+    <p class="notice"><span data-ic="info" data-s="20"></span><span>Kanooni salah qualified professionals (advocate, CA ya CS) dete hain. Yahan di gayi jaankari saamanya hai. Kisi bhi maamle ke natije ka vaada nahi kiya jata.</span></p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Kaam ka tareeka</p><h2 class="h2">Baat se hal tak</h2></div></div>
+    <ol class="steps">
+      <li><h4>Baat</h4><p>Aapka maamla aur kaagaz dhyaan se samajhte hain.</p></li>
+      <li><h4>Jaanch</h4><p>Kaagaz aur sthiti dekhkar sahi professional chunte hain.</p></li>
+      <li><h4>Salah aur plan</h4><p>Kya karna hai aur kitna kharcha hoga, pehle se likhit me.</p></li>
+      <li><h4>Samjhauta ya kaarvai</h4><p>Pehle aapsi hal ki koshish, zaroorat par kaanooni raasta.</p></li>
+    </ol>
+  </div></section>
+  <section class="sec band"><div class="wrap sell">
+    <div>
+      <p class="eyebrow">Baat shuru karein</p>
+      <h2 class="h2">Apne maamle ke baare me batayein</h2>
+      <p style="margin-top:12px;color:var(--muted);max-width:52ch">Form bharte hi message WhatsApp par taiyar ho jata hai. Hum aapse baat karke agla kadam batayenge.</p>
+      <ul class="ticks">
+        <li><span data-ic="check"></span>Pehle maamla samajhte hain</li>
+        <li><span data-ic="check"></span>Fees kaam se pehle tay</li>
+        <li><span data-ic="check"></span>Natije ka jhootha vaada nahi</li>
+      </ul>
+    </div>
+    <form class="panel form" id="lgForm" autocomplete="off">
+      <div class="two">
+        <label class="fld">Aapka naam<input type="text" id="lName" placeholder="Naam"></label>
+        <label class="fld">Phone number<input type="tel" id="lPhone" placeholder="98XXXXXXXX" inputmode="tel"></label>
+      </div>
+      <label class="fld">Maamla kis tarah ka hai<select id="lType"></select></label>
+      <label class="fld">Kab tak zaroorat hai<input type="text" id="lWhen" placeholder="Jaise is hafte, 15 January tak"></label>
+      <label class="fld">Chhoti si jaankari<textarea id="lNote" placeholder="Kya hua hai, kaun si jagah, kaunse kaagaz hain"></textarea></label>
+      <a class="btn wa" id="lgSend" target="_blank" rel="noopener"><span data-ic="chat" data-s="18"></span>WhatsApp par bhejein</a>
+      <p class="note">Message WhatsApp me khulta hai. Bhejne ke baad hum jaldi sampark karenge.</p>
+    </form>
+  </div></section>
+</div>
+
 </main>
 
 <footer id="contact">
@@ -551,7 +654,8 @@ footer a:hover{text-decoration:underline}
     <div class="fgrid">
       <div>
         <h4 style="font-size:1.3rem" id="fBrand"></h4>
-        <p style="max-width:40ch;margin-top:6px">Real estate, branding aur promotion, teeno ke liye aapka bharosemand saathi.</p>
+        <p class="ftag">We Deserve Your Desire</p>
+        <p style="max-width:40ch;margin-top:6px">Real estate, branding, promotion, branded cosmetics aur legal salah, sab ke liye aapka bharosemand saathi.</p>
       </div>
       <div>
         <h4>Sampark karein</h4>
@@ -627,12 +731,35 @@ var PROMO_SVCS=[
  ["megaphone","Launch campaign","Naye business ya product ke liye poora promotion plan.",["Kai platforms par ek saath","Tay tareekh par","Poora plan likhit me"]]
 ];
 var PROMO_OPTS=["Interview aur feature","Ad spot","Digital article","Social media push","Event coverage","Launch campaign","Pata nahi, salah chahiye"];
+var LEGAL_SVCS=[
+ ["scale","Property legal check","Kharidne se pehle zameen ya ghar ke kaagaz ki jaanch.",["Registry aur title ki jaanch","Mutation aur NOC","Loan aur vivaad ki jaankari"]],
+ ["doc","Agreement aur documents","Sale, rent aur partnership ke kaagaz saaf bhasha me.",["Rent aur sale agreement","Affidavit aur MoU","Notary aur registration"]],
+ ["users","Samjhauta aur settlement","Court jaane se pehle aapsi baat se hal nikalne ki koshish.",["Dono pakshon ke saath baithak","Likhit samjhauta","Zaroorat par kaanooni raasta"]],
+ ["shield","Business aur contract salah","Business ke contract, registration aur zaroori kaagaz.",["Contract ki jaanch","GST aur firm registration","Trademark ke liye salah"]],
+ ["pen","Legal notice aur recovery","Paise ki vasooli, cheque bounce aur notice ke maamle.",["Notice ka draft","Cheque bounce","Vasooli ki salah"]],
+ ["home","Parivar aur sampatti","Wasiyat, batwara aur naam charhwane ke maamle.",["Wasiyat","Sampatti ka batwara","Naam charhwana"]]
+];
+var LEGAL_OPTS=["Property legal check","Agreement aur documents","Samjhauta aur settlement","Business aur contract salah","Legal notice aur recovery","Parivar aur sampatti","Pata nahi, salah chahiye"];
+/* Cosmetics: yahan apne asli brands aur products likhein. Ye abhi namoone hain. */
+var TYPES={lip:"Lipstick",base:"Foundation",eye:"Eye makeup",skin:"Skincare",nail:"Nail polish",scent:"Perfume"};
+var BRANDS=[
+ {id:"aurelle",name:"Aurelle Paris",tag:"Rozana ke liye classic makeup",c:["#F8D0D8","#FCEBED","#B03A5B"],items:[["Velvet Matte Lipstick","lip"],["Silk Skin Foundation","base"],["Intense Kajal","eye"],["Rose Water Face Mist","skin"]]},
+ {id:"velvet",name:"Velvet Rose",tag:"Lips aur nails ke rang",c:["#EBC6E8","#F8E6F6","#8E3A8A"],items:[["Creme Lip Colour","lip"],["Gel Shine Nail Polish","nail"],["Liquid Eyeliner","eye"],["Bridal Glow Foundation","base"]]},
+ {id:"noor",name:"Noor Botanics",tag:"Prakritik ingredients, skincare",c:["#CFE8C8","#EEF7E9","#3E7D4A"],items:[["Aloe Face Wash","skin"],["Vitamin C Serum","skin"],["Sunscreen SPF 50","skin"],["Tinted Lip Balm","lip"]]},
+ {id:"lumiere",name:"Lumiere",tag:"Perfume aur body mist",c:["#FBE3B6","#FDF3DC","#B7791F"],items:[["Eau de Parfum","scent"],["Body Mist","scent"],["Pocket Perfume","scent"],["Roll-on Attar","scent"]]},
+ {id:"zenara",name:"Zenara Pro",tag:"Makeup artist ke liye pro range",c:["#C9D7F2","#E9EFFB","#2F4F9D"],items:[["Studio Foundation","base"],["Eyeshadow Palette","eye"],["Makeup Setting Spray","skin"],["Matte Lip Kit","lip"]]}
+];
 
 /* ====== helpers ====== */
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var ICON={
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ scale:'<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+ doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
+ users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 14a5 5 0 0 1 6 5"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
@@ -764,6 +891,17 @@ function thumbIdx(l){var t=l.thumb||0;return t<count(l)?t:0}
 /* home banners */
 function banner(kind){
   var s='<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+  if(kind==="cosmetics"){
+    return s+'<defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D0D8"/><stop offset="1" stop-color="#EBC6E8"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg3)"/><circle cx="330" cy="48" r="60" fill="#fff" opacity=".35"/>'+
+     '<rect x="96" y="140" width="40" height="80" rx="5" fill="#10211B"/><rect x="100" y="106" width="32" height="38" rx="3" fill="#E9C46A"/><path d="M101 106V70q15-22 30 0v36z" fill="#B03A5B"/>'+
+     '<rect x="176" y="136" width="56" height="84" rx="10" fill="#fff"/><rect x="190" y="104" width="28" height="34" rx="5" fill="#8E3A8A"/><rect x="186" y="164" width="36" height="26" rx="4" fill="#B03A5B" opacity=".2"/>'+
+     '<circle cx="306" cy="190" r="38" fill="#fff"/><circle cx="306" cy="190" r="28" fill="#F2A7B5"/><path d="M268 172a38 38 0 0 1 76 0" fill="none" stroke="#10211B" stroke-width="4"/></svg>';
+  }
+  if(kind==="legal"){
+    return s+'<defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17324A"/><stop offset="1" stop-color="#1D5A4B"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg4)"/>'+
+     '<g stroke="#F4F7F5" stroke-width="6" stroke-linecap="round" fill="none"><path d="M200 62v140M150 206h100M110 88h180"/><path d="M110 88l-34 66M110 88l34 66M290 88l-34 66M290 88l34 66" stroke-width="3"/></g>'+
+     '<path d="M72 154h76a38 20 0 0 1-76 0zM252 154h76a38 20 0 0 1-76 0z" fill="#E9A23B"/><circle cx="200" cy="52" r="10" fill="#E9A23B"/></svg>';
+  }
   if(kind==="estates"){
     return photo({id:2,type:"villa",title:"Villa",area:"",n:1},"h",0).replace(/<svg /,'<svg aria-hidden="true" ').replace(/role="img" aria-label="[^"]*"/,"");
   }
@@ -782,7 +920,7 @@ function banner(kind){
 }
 
 /* ====== router ====== */
-var VIEWS=["home","estates","branding","promotion"];
+var VIEWS=["home","estates","branding","promotion","cosmetics","legal"];
 function route(first){
   var h=(location.hash||"").replace("#","");
   if(VIEWS.indexOf(h)<0)h="home";
@@ -808,6 +946,7 @@ function fillSelects(){
   $("#sType").innerHTML=CATS.slice(1).map(function(c){return '<option>'+c[1]+'</option>'}).join("");
   $("#bNeed").innerHTML=['<option>Pata nahi, salah chahiye</option>'].concat(BRAND_SVCS.map(function(s){return '<option>'+s[1]+'</option>'})).join("");
   $("#pWhat").innerHTML=PROMO_OPTS.map(function(o){return '<option>'+o+'</option>'}).join("");
+  $("#lType").innerHTML=LEGAL_OPTS.map(function(o){return '<option>'+o+'</option>'}).join("");
 }
 function fillBudget(){
   $("#fBudget").innerHTML=BUDGETS[S.purpose].map(function(b,i){return '<option value="'+i+'">'+b[0]+'</option>'}).join("");
@@ -984,6 +1123,7 @@ function svcHtml(list,pre){
 }
 $("#brSvcs").innerHTML=svcHtml(BRAND_SVCS);
 $("#prSvcs").innerHTML=svcHtml(PROMO_SVCS);
+$("#lgSvcs").innerHTML=svcHtml(LEGAL_SVCS);
 
 /* ====== forms -> WhatsApp ====== */
 function bindForm(formId,btnId,intro,fields){
@@ -999,11 +1139,12 @@ function bindForm(formId,btnId,intro,fields){
 }
 bindForm("sellForm","sellSend","Namaste "+CFG.brand+", main apni property bechna chahta hu.",[["Naam","sName"],["Phone","sPhone"],["Type","sType"],["Area","sArea"],["Expected keemat","sPrice"],["Details","sNote"]]);
 bindForm("brForm","brSend","Namaste "+CFG.brand+", mujhe branding aur marketing ke baare me baat karni hai.",[["Naam","bName"],["Phone","bPhone"],["Business","bBiz"],["Zarurat","bNeed"],["Details","bNote"]]);
+bindForm("lgForm","lgSend","Namaste "+CFG.brand+", mujhe legal salah ya settlement ke baare me baat karni hai.",[["Naam","lName"],["Phone","lPhone"],["Maamla","lType"],["Kab tak","lWhen"],["Details","lNote"]]);
 bindForm("prForm","prSend","Namaste "+CFG.brand+", mujhe promotion karwana hai.",[["Naam","pName"],["Phone","pPhone"],["Kiska promotion","pWho"],["Format","pWhat"],["Kab tak","pWhen"],["Details","pNote"]]);
 
 /* ====== contact + about ====== */
 var tel="tel:"+CFG.phone.replace(/\s/g,""),gen=waLink("Namaste "+CFG.brand+", mujhe jaankari chahiye.");
-$("#fab").href=gen;$("#fWa").href=gen;$("#homeWa").href=gen;$("#fCall").href=tel;$("#fPhone").textContent=CFG.phone;
+$("#fab").href=gen;$("#fWa").href=gen;$("#homeWa").href=gen;$("#fCall").href=tel;$("#cosWa").href=waLink("Namaste "+CFG.brand+", mujhe cosmetics ke baare me jaankari chahiye.");$("#fPhone").textContent=CFG.phone;
 $("#fBrand").textContent=CFG.brand;$("#homeEyebrow").textContent=CFG.role;
 $("#aboutName").textContent=CFG.person;$("#aboutRole").textContent=CFG.role;
 $("#avatar").textContent=CFG.person.trim().charAt(0).toUpperCase();
@@ -1046,8 +1187,39 @@ function startRail(){
   requestAnimationFrame(tick);
 }
 
+/* ====== branded cosmetics (brand ke hisab se) ====== */
+var COS={brand:"all"};
+function cosSvg(t,c,id){
+  var g="cg"+id,h='<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+TYPES[t]+'"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="200" height="150" fill="url(#'+g+')"/><circle cx="165" cy="28" r="40" fill="#fff" opacity=".35"/><ellipse cx="100" cy="128" rx="40" ry="6" fill="#10211B" opacity=".12"/>';
+  var A=c[2];
+  if(t==="lip")h+='<rect x="88" y="84" width="24" height="42" rx="3" fill="#10211B"/><rect x="90" y="64" width="20" height="24" rx="2" fill="#E9C46A"/><path d="M91 64V44q9-14 18 0v20z" fill="'+A+'"/>';
+  else if(t==="base")h+='<rect x="82" y="68" width="36" height="58" rx="7" fill="#fff"/><rect x="91" y="48" width="18" height="22" rx="3" fill="'+A+'"/><rect x="90" y="88" width="20" height="16" rx="2" fill="'+A+'" opacity=".25"/>';
+  else if(t==="eye")h+='<g transform="rotate(-35 100 86)"><rect x="92" y="36" width="16" height="84" rx="3" fill="#10211B"/><path d="M92 36L100 16l8 20z" fill="#E7D3B5"/><path d="M96 26l4-10 4 10z" fill="'+A+'"/></g>';
+  else if(t==="skin")h+='<rect x="68" y="88" width="64" height="38" rx="8" fill="#fff"/><rect x="64" y="74" width="72" height="18" rx="6" fill="'+A+'"/>';
+  else if(t==="nail")h+='<rect x="84" y="88" width="32" height="38" rx="7" fill="'+A+'"/><rect x="93" y="54" width="14" height="36" rx="3" fill="#10211B"/>';
+  else h+='<rect x="74" y="76" width="52" height="50" rx="10" fill="#fff" opacity=".92"/><rect x="92" y="58" width="16" height="20" rx="3" fill="#E9C46A"/><rect x="87" y="50" width="26" height="10" rx="3" fill="'+A+'"/>';
+  return h+'</svg>';
+}
+function cosCard(b,it,i){
+  var msg="Namaste "+CFG.brand+", mujhe "+b.name+" ka "+it[0]+" ka price aur availability jaanni hai.";
+  return '<article class="pcard"><div class="pm">'+cosSvg(it[1],b.c,b.id+i)+'</div><div class="pb"><span class="ty">'+TYPES[it[1]]+'</span><span class="pn">'+it[0]+'</span><span class="bn2">'+b.name+'</span>'+
+   '<a class="btn wa sm" target="_blank" rel="noopener" href="'+waLink(msg)+'">'+ic("chat",16)+'Price poochhein</a></div></article>';
+}
+function renderCos(){
+  var total=BRANDS.reduce(function(n,b){return n+b.items.length},0);
+  $("#cosChips").innerHTML='<button class="chip-btn" data-brand="all" aria-pressed="'+(COS.brand==="all")+'">Sabhi brands<small>'+total+'</small></button>'+
+   BRANDS.map(function(b){return '<button class="chip-btn" data-brand="'+b.id+'" aria-pressed="'+(COS.brand===b.id)+'"><i class="dot" style="background:'+b.c[2]+'"></i>'+b.name+'<small>'+b.items.length+'</small></button>'}).join("");
+  $("#cosList").innerHTML=BRANDS.filter(function(b){return COS.brand==="all"||b.id===COS.brand}).map(function(b){
+    return '<section class="bblock"><div class="bhead"><div><h3>'+b.name+'</h3><p>'+b.tag+'</p></div><span class="cnt">'+b.items.length+' products</span></div><div class="pgrid">'+b.items.map(function(it,i){return cosCard(b,it,i)}).join("")+'</div></section>';
+  }).join("");
+}
+$("#cosChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-brand]");if(!b)return;
+  COS.brand=b.dataset.brand;renderCos();
+});
+
 /* ====== init ====== */
-fillSelects();fillBudget();buildRail();fillIcons();sync();render();route(true);startRail();
+fillSelects();fillBudget();buildRail();renderCos();fillIcons();sync();render();route(true);startRail();
 })();
 </script>
 
