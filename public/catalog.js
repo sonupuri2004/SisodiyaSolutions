@@ -14,7 +14,7 @@ var brands=[
  {id:"zenara",name:"Zenara Pro",c:["#C9D7F2","#E9EFFB","#2F4F9D"],items:[["Studio Foundation","base",1299,0],["Eyeshadow Palette","eye",999,1],["Makeup Setting Spray","skin",649,0],["Matte Lip Kit","lip",849,0]]}
 ];
 globalThis.SS_CATALOG={
-  upi:"",            /* apni UPI ID likhein, jaise "name@okaxis". Khaali ho to sirf Cash on Delivery */
+  upi:"sonu001@fam",            /* apni UPI ID likhein, jaise "name@okaxis". Khaali ho to sirf Cash on Delivery */
   deliveryDays:5,    /* kitne din me delivery */
   types:types, syn:syn, brands:brands
 };
