@@ -373,6 +373,7 @@ footer a:hover{text-decoration:underline}
   .hl{background-size:100% 34%}
 }
 </style>
+<link rel="stylesheet" href="shop.css">
 
 <header class="top" id="topbar">
   <div class="wrap bar">
@@ -384,6 +385,7 @@ footer a:hover{text-decoration:underline}
       <a href="#promotion" data-nav="promotion">Promotion</a>
       <a href="#cosmetics" data-nav="cosmetics">Branded Cosmetics</a>
       <a href="#legal" data-nav="legal">Legal Consultancy &amp; Settlements</a>
+      <a href="#orders" data-nav="orders">My Orders</a>
       <a href="#" data-scroll="contact">Contact</a>
     </nav>
     <button class="favtop" id="favTop" aria-label="Favourite properties dekhein"><span data-ic="heart" data-s="20"></span><b id="favTopN">0</b></button>
@@ -679,6 +681,25 @@ footer a:hover{text-decoration:underline}
   </div></section>
 </div>
 
+<!-- ============ MY ORDERS ============ -->
+<div data-view="orders" hidden>
+  <section class="vhead"><div class="wrap">
+    <p class="eyebrow">My Orders</p>
+    <h1>Apne order track karein</h1>
+    <p class="lead" style="margin-top:12px">Order kahan tak pahuncha aur kab milega, yahan dekhein.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="olist" id="ordList"></div>
+    <h2 class="h2 sub">Order yahan nahi dikh raha?</h2>
+    <form class="panel form" id="trackForm" style="max-width:520px" novalidate>
+      <label class="fld">Order ID<input type="text" name="oid" placeholder="SS..." maxlength="12"></label>
+      <label class="fld">Mobile number<input type="tel" name="phone" inputmode="tel" maxlength="14"></label>
+      <p class="err" id="trackErr" role="alert"></p>
+      <button class="btn" type="submit">Order dhundhein</button>
+    </form>
+  </div></section>
+</div>
+
 </main>
 
 <footer id="contact">
@@ -713,6 +734,9 @@ footer a:hover{text-decoration:underline}
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp par baat karein"><span data-ic="chat" data-s="26"></span></a>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
 
+<script src="catalog.js"></script>
+<script src="orders-core.js"></script>
+<script src="shop-api.js"></script>
 <script>
 (function(){
 "use strict";
@@ -783,18 +807,7 @@ var SETTLE_SVCS=[
  ["scale","Aur sabhi","Koi bhi vivaad jisme samjhauta ho sakta hai.",["Naukri ke dues","Padosi aur aapsi jhagde"]]
 ];
 var LEGAL_OPTS=["Property aur civil","Criminal","Parivarik","Business aur corporate","Paisa aur recovery","Consumer aur insurance","Naukri aur labour","Tax","Settlement karwana hai","Koi aur maamla","Pata nahi, salah chahiye"];
-/* Cosmetics: yahan apne asli brands, products aur price likhein. Ye abhi NAMOONE hain.
-   Item: [naam, type, price, naya(1/0)] */
-var TYPES={face:"Face wash",skin:"Cream aur serum",lip:"Lip",base:"Foundation",eye:"Eye makeup",nail:"Nail polish",hair:"Hair care",scent:"Perfume"};
-var SYN={face:"facewash cleanser sabun chehra",skin:"cream serum sunscreen lotion moisturizer skincare",lip:"lipstick balm hoth lali",base:"foundation makeup",eye:"kajal eyeliner surma eyeshadow aankh",nail:"nailpolish paint nakhun",hair:"shampoo baal",scent:"perfume itra attar deo khushbu"};
-var BRANDS=[
- {id:"derma",name:"Derma Care",c:["#CDE8F0","#EAF6FA","#1F6F8B"],items:[["Derma Face Wash","face",299,1],["Derma Sunscreen Gel","skin",449,1],["Derma Night Cream","skin",599,0],["Derma Anti Dandruff Shampoo","hair",349,0]]},
- {id:"aurelle",name:"Aurelle Paris",c:["#F8D0D8","#FCEBED","#B03A5B"],items:[["Velvet Matte Lipstick","lip",549,0],["Silk Skin Foundation","base",899,0],["Intense Kajal","eye",249,0],["Rose Water Face Mist","skin",329,1]]},
- {id:"velvet",name:"Velvet Rose",c:["#EBC6E8","#F8E6F6","#8E3A8A"],items:[["Creme Lip Colour","lip",399,0],["Gel Shine Nail Polish","nail",199,0],["Liquid Eyeliner","eye",299,1],["Bridal Glow Foundation","base",1199,0]]},
- {id:"noor",name:"Noor Botanics",c:["#CFE8C8","#EEF7E9","#3E7D4A"],items:[["Aloe Face Wash","face",225,0],["Vitamin C Serum","skin",699,1],["Neem Face Wash","face",199,0],["Tinted Lip Balm","lip",175,0]]},
- {id:"lumiere",name:"Lumiere",c:["#FBE3B6","#FDF3DC","#B7791F"],items:[["Eau de Parfum","scent",1499,0],["Body Mist","scent",449,1],["Pocket Perfume","scent",199,0],["Roll-on Attar","scent",249,0]]},
- {id:"zenara",name:"Zenara Pro",c:["#C9D7F2","#E9EFFB","#2F4F9D"],items:[["Studio Foundation","base",1299,0],["Eyeshadow Palette","eye",999,1],["Makeup Setting Spray","skin",649,0],["Matte Lip Kit","lip",849,0]]}
-];
+var TYPES=SS_CATALOG.types,SYN=SS_CATALOG.syn,BRANDS=SS_CATALOG.brands;
 
 /* ====== helpers ====== */
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -966,7 +979,7 @@ function banner(kind){
 }
 
 /* ====== router ====== */
-var VIEWS=["home","estates","branding","promotion","cosmetics","legal"];
+var VIEWS=["home","estates","branding","promotion","cosmetics","legal","orders"];
 function route(first){
   var h=(location.hash||"").replace("#","");
   if(VIEWS.indexOf(h)<0)h="home";
@@ -1237,9 +1250,9 @@ function startRail(){
 /* ====== branded cosmetics: brand, type, price, sort aur galat spelling wali search ====== */
 var COS={brand:"all",type:"all",price:"0",sort:"featured",q:""};
 var COS_PRICES=[["Sabhi price",0,Infinity],["\u20B9300 se kam",0,300],["\u20B9300 se \u20B9700",300,701],["\u20B9700 se upar",701,Infinity]];
-var COS_SORTS=[["featured","Suggested"],["new","Naye pehle"],["low","Sasta pehle"],["high","Mehanga pehle"],["name","Naam A se Z"]];
+var COS_SORTS=[["featured","Sort by"],["low","Price : Low to High"],["high","Price : High to Low"],["new","Newest First"],["name","Name : A to Z"],["clear","Clear Sorting"]];
 var PRODUCTS=[];
-BRANDS.forEach(function(b){b.items.forEach(function(it,i){PRODUCTS.push({b:b,id:b.id+i,name:it[0],type:it[1],price:it[2],isNew:it[3],seq:PRODUCTS.length})})});
+BRANDS.forEach(function(b){b.items.forEach(function(it,i){PRODUCTS.push({b:b,id:b.id+i,name:it[0],type:it[1],price:it[2],isNew:it[3],imgs:(it[4]&&it[4].imgs)||[],desc:(it[4]&&it[4].desc)||"",seq:PRODUCTS.length})})});
 function cwords(t){return t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g," ").trim().split(" ").filter(Boolean)}
 /* milti-julti awaaz wale spelling ko ek jaisa banata hai */
 function csound(w){return w.replace(/ph/g,"f").replace(/ck/g,"k").replace(/sh|ch/g,"s").replace(/ee/g,"i").replace(/oo/g,"u").replace(/w/g,"v").replace(/y/g,"i").replace(/z/g,"s").replace(/c(?=[ei])/g,"s").replace(/c/g,"k").replace(/(.)\1+/g,"$1")}
@@ -1317,10 +1330,14 @@ function cosSvg(t,c,id){
   else h+='<rect x="74" y="76" width="52" height="50" rx="10" fill="#fff" opacity=".92"/><rect x="92" y="58" width="16" height="20" rx="3" fill="#E9C46A"/><rect x="87" y="50" width="26" height="10" rx="3" fill="'+A+'"/>';
   return h+'</svg>';
 }
+function cosRating(id){
+  var r=window.SS&&SS.ratings[id];
+  return '<span class="rt">'+(r?'<b>\u2605 '+r.avg+'</b> ('+r.count+')':'Abhi koi rating nahi')+'</span>';
+}
 function cosCard(p){
-  var msg="Namaste "+CFG.brand+", mujhe "+p.b.name+" ka "+p.name+" chahiye. Price aur availability batayein.";
-  return '<article class="pcard"><div class="pm">'+cosSvg(p.type,p.b.c,p.id)+(p.isNew?'<span class="nw">New</span>':'')+'</div><div class="pb"><span class="ty">'+TYPES[p.type]+'</span><span class="pn">'+p.name+'</span><span class="bn2">'+p.b.name+'</span><span class="pr">\u20B9'+inr(p.price)+'</span>'+
-   '<a class="btn wa sm" target="_blank" rel="noopener" href="'+waLink(msg)+'">'+ic("chat",16)+'Order poochhein</a></div></article>';
+  var pic=p.imgs.length?'<img src="'+p.imgs[0]+'" alt="'+p.name+'" loading="lazy">':cosSvg(p.type,p.b.c,p.id);
+  return '<article class="pcard"><button type="button" class="hit pm" data-pid="'+p.id+'" aria-label="'+p.name+' ki details">'+pic+(p.isNew?'<span class="nw">New</span>':'')+'</button><div class="pb"><span class="ty">'+TYPES[p.type]+'</span><button type="button" class="hit pn" data-pid="'+p.id+'">'+p.name+'</button><span class="bn2">'+p.b.name+'</span>'+cosRating(p.id)+'<span class="pr">\u20B9'+inr(p.price)+'</span>'+
+   '<button type="button" class="btn sm" data-pid="'+p.id+'">Details aur Buy</button></div></article>';
 }
 function cosChip(attr,val,label,on){return '<button type="button" class="chip-btn" '+attr+'="'+val+'" aria-pressed="'+on+'">'+label+'</button>'}
 function renderCos(){
@@ -1345,11 +1362,15 @@ $('[data-view="cosmetics"]').addEventListener("click",function(e){
 });
 $("#cosQ").addEventListener("input",function(){COS.q=this.value;renderCosList()});
 $("#cosPrice").addEventListener("change",function(){COS.price=this.value;renderCosList()});
-$("#cosSort").addEventListener("change",function(){COS.sort=this.value;renderCosList()});
+$("#cosSort").addEventListener("change",function(){if(this.value==="clear")this.value="featured";COS.sort=this.value;renderCosList()});
+
+window.SS={CFG:CFG,inr:inr,waLink:waLink,cosSvg:cosSvg,ratings:{},rating:cosRating,rerender:renderCosList,
+  product:function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}};
 
 /* ====== init ====== */
 fillSelects();fillBudget();buildRail();renderCos();fillIcons();sync();render();route(true);startRail();
 })();
 </script>
+<script src="shop.js"></script>
 
 </html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D5B4B">
+<title>Sisodiya Delivery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#F4F7F5;color:#10211B;line-height:1.5}
+header{background:#0D5B4B;color:#fff;padding:14px 16px;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:1.1rem}
+main{max-width:620px;margin:0 auto;padding:16px 16px 90px}
+.card{background:#fff;border:1px solid #D8E3DE;border-radius:16px;padding:16px;margin-bottom:14px}
+input{width:100%;min-height:50px;font-size:1.3rem;padding:0 14px;border:1px solid #B9CCC3;border-radius:12px;text-align:center;letter-spacing:.2em}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #0D5B4B;background:#fff;color:#0D5B4B;font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.go,.go{background:#12854A;border-color:#12854A;color:#fff}
+.full{width:100%;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#FFF1BF;font-weight:700;font-size:.82rem}
+.tag.d{background:#D5F0DF;color:#0B5B32}
+.cash{margin:10px 0;padding:10px 12px;border-radius:10px;background:#E4F0EB;font-weight:800}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabs button[aria-pressed="true"]{background:#0D5B4B;color:#fff}
+.err{color:#B3261E;font-weight:700}
+.demo{background:#FFF1BF;text-align:center;padding:6px;font-weight:700;font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+<body>
+<header><b>Sisodiya Delivery</b><button id="out" hidden>Logout</button></header>
+<div class="demo" id="demo" hidden>DEMO MODE: PIN 1234. Ye orders asli nahi hain.</div>
+<main>
+  <form class="card" id="login">
+    <p><b>Apna staff PIN daalein</b></p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Staff PIN">
+    <button class="go full" type="submit">Login</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+  <section id="app" hidden>
+    <div class="tabs"><button type="button" data-tab="open" aria-pressed="true">Baaki</button><button type="button" data-tab="done" aria-pressed="false">Delivered</button></div>
+    <p class="err" id="aerr" role="alert"></p>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="catalog.js"></script>
+<script src="orders-core.js"></script>
+<script src="shop-api.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},esc=ssEsc,STEPS=SS_ORDERS.STEPS;
+var pin="",tab="open",orders=[],timer=0;
+try{pin=sessionStorage.getItem("ss-pin")||""}catch(e){}
+function keep(v){pin=v;try{v?sessionStorage.setItem("ss-pin",v):sessionStorage.removeItem("ss-pin")}catch(e){}}
+function card(o){
+  var c=o.customer,full=c.address+", "+c.city+" "+c.pin;
+  var money=o.paid?"Payment ho chuka hai. Paise NA lein.":o.pay==="cod"?"Cash lena hai: \u20B9"+o.total:"UPI \u20B9"+o.total+" check karein. UTR: "+o.payRef;
+  var acts="";
+  if(o.status<3){
+    acts='<div class="row">'+(o.status<1?'<button type="button" data-s="1" data-id="'+o.id+'">Shipped</button>':'')+(o.status<2?'<button type="button" data-s="2" data-id="'+o.id+'">Reached Near</button>':'')+'</div>'+
+      '<button type="button" class="go full" data-s="3" data-id="'+o.id+'">\u2713 Delivered</button>';
+  }
+  if(o.pay==="upi"&&!o.paid)acts+='<button type="button" class="full" data-paid="'+o.id+'">UPI payment mil gaya</button>';
+  return '<article class="card"><span class="tag'+(o.status===3?' d':'')+'">'+STEPS[o.status]+'</span> <b>'+o.id+'</b><br><small>'+ssTime(o.times[0])+'</small>'+
+    '<p><b>'+esc(o.product)+'</b> x '+o.qty+'<br>'+esc(o.brand)+'</p><p>'+esc(c.name)+'<br>'+esc(full)+'</p>'+
+    '<div class="row"><a class="btn" href="tel:'+c.phone+'">Call</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(full)+'">Map</a></div>'+
+    '<div class="cash">'+money+'</div>'+acts+'</article>';
+}
+function draw(){
+  var l=orders.filter(function(o){return tab==="done"?o.status===3:o.status<3});
+  $("#list").innerHTML=l.length?l.map(card).join(""):'<p>Koi order nahi hai.</p>';
+}
+async function load(){
+  var r=await ssApi({action:"staffList",pin:pin});
+  if(r.orders){orders=r.orders;$("#login").hidden=true;$("#app").hidden=false;$("#out").hidden=false;$("#aerr").textContent="";draw();return true}
+  ($("#app").hidden?$("#lerr"):$("#aerr")).textContent=r.error||"Load nahi hua";
+  return false;
+}
+function start(){clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&pin)load()},30000)}
+$("#login").addEventListener("submit",async function(e){
+  e.preventDefault();keep($("#pin").value.trim());
+  if(await load()){$("#pin").value="";start()}else keep("");
+});
+$("#out").addEventListener("click",function(){keep("");location.reload()});
+$("#app").addEventListener("click",async function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw();return}
+  var body;
+  if(b.dataset.s){
+    if(b.dataset.s==="3"&&!confirm("Order "+b.dataset.id+" customer ko de diya? Delivered mark karein?"))return;
+    body={action:"staffStatus",pin:pin,id:b.dataset.id,status:+b.dataset.s};
+  }else if(b.dataset.paid){
+    if(!confirm("Bank/UPI app me paisa aa gaya hai?"))return;
+    body={action:"staffPaid",pin:pin,id:b.dataset.paid};
+  }else return;
+  b.disabled=true;
+  var r=await ssApi(body);
+  await load();
+  if(r.error)$("#aerr").textContent=r.error;
+});
+window.addEventListener("storage",function(){if(SS_DEMO&&pin)load()});
+if(SS_DEMO)$("#demo").hidden=false;
+if(pin)load().then(function(ok){if(ok)start()});
+})();
+</script>
+</body>
+</html>
